@@ -1,0 +1,7 @@
+Code-Review+2: Ray Buse <buse@google.com>
+Verified+1: Ray Buse <buse@google.com>
+Submitted-by: Stanislav Negara <snegara@google.com>
+Submitted-at: Sat, 07 Feb 2015 00:22:19 +0000
+Reviewed-on: https://android-review.googlesource.com/129860
+Project: platform/tools/studio/google/cloud/testing
+Branch: refs/heads/studio-1.2-dev
