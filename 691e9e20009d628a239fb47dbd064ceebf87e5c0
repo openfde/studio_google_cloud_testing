@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c58c9e5_c4587e65",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-10T21:38:33Z",
+      "side": 1,
+      "message": "remove please",
+      "range": {
+        "startLine": 298,
+        "startChar": 16,
+        "endLine": 298,
+        "endChar": 106
+      },
+      "revId": "691e9e20009d628a239fb47dbd064ceebf87e5c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
