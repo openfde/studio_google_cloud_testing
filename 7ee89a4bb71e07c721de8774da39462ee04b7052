@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c58c9e5_a490e247",
+        "filename": "src/com/google/gct/testing/ui/AddCompareScreenshotPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-10T21:41:27Z",
+      "side": 1,
+      "message": "remove please",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "7ee89a4bb71e07c721de8774da39462ee04b7052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
