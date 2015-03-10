@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c59fdea_85628215",
+        "filename": "src/com/google/gct/testing/CloudResultsLoader.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-10T21:33:25Z",
+      "side": 1,
+      "message": "Consider using a Joiner",
+      "range": {
+        "startLine": 250,
+        "startChar": 11,
+        "endLine": 253,
+        "endChar": 44
+      },
+      "revId": "9f6b1d02b4c706284d07f9b283f571596d68738a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
