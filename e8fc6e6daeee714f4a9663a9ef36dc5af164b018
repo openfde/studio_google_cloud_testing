@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc5ec1cd_e6e81e02",
+        "filename": "src/com/google/gct/testing/ConfigurationInstance.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-10T21:29:09Z",
+      "side": 1,
+      "message": "Please remove commented code in a separate cl.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "e8fc6e6daeee714f4a9663a9ef36dc5af164b018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c6bb16b_ca77238d",
+        "filename": "src/com/google/gct/testing/ConfigurationInstance.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-10T21:29:09Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 4
+      },
+      "revId": "e8fc6e6daeee714f4a9663a9ef36dc5af164b018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
