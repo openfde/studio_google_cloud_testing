@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "81143689_c4313e9d",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1052828
+      },
+      "writtenOn": "2015-03-11T22:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b172f2_f731809c",
+      "range": {
+        "startLine": 122,
+        "startChar": 106,
+        "endLine": 122,
+        "endChar": 110
+      },
+      "revId": "ec07e3f53a67449366a3a8d2f1aaa4f06bc890e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1b172f2_377e986a",
         "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-03-11T21:45:10Z",
       "side": 1,
       "message": "Consider using an enum here: LOADING and NO_IMAGE",
+      "range": {
+        "startLine": 273,
+        "startChar": 30,
+        "endLine": 273,
+        "endChar": 48
+      },
+      "revId": "ec07e3f53a67449366a3a8d2f1aaa4f06bc890e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "419a3e79_9254bc24",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1052828
+      },
+      "writtenOn": "2015-03-11T22:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b172f2_377e986a",
       "range": {
         "startLine": 273,
         "startChar": 30,
@@ -82,6 +130,54 @@
       "writtenOn": "2015-03-11T21:45:10Z",
       "side": 1,
       "message": "Since this is the same as line 283, can we just move it out of the if/else?",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 118
+      },
+      "revId": "ec07e3f53a67449366a3a8d2f1aaa4f06bc890e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "219d4a70_3156b0af",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1052828
+      },
+      "writtenOn": "2015-03-11T22:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1c8ee77_f627c0b0",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 118
+      },
+      "revId": "ec07e3f53a67449366a3a8d2f1aaa4f06bc890e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61bd82c9_53724466",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1052828
+      },
+      "writtenOn": "2015-03-11T22:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c3fa58_7536481a",
       "range": {
         "startLine": 278,
         "startChar": 6,
