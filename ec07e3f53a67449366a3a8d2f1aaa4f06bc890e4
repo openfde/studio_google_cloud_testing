@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1b172f2_f731809c",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-11T21:45:10Z",
+      "side": 1,
+      "message": "clonedPanel?",
+      "range": {
+        "startLine": 122,
+        "startChar": 106,
+        "endLine": 122,
+        "endChar": 110
+      },
+      "revId": "ec07e3f53a67449366a3a8d2f1aaa4f06bc890e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1b172f2_377e986a",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-11T21:45:10Z",
+      "side": 1,
+      "message": "Consider using an enum here: LOADING and NO_IMAGE",
+      "range": {
+        "startLine": 273,
+        "startChar": 30,
+        "endLine": 273,
+        "endChar": 48
+      },
+      "revId": "ec07e3f53a67449366a3a8d2f1aaa4f06bc890e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1c8ee77_f627c0b0",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-11T21:45:10Z",
+      "side": 1,
+      "message": "Since this is the same as line 283, can we just move it out of the if/else?",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 118
+      },
+      "revId": "ec07e3f53a67449366a3a8d2f1aaa4f06bc890e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1c3fa58_7536481a",
+        "filename": "src/com/google/gct/testing/ScreenshotComparisonPanel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1052829
+      },
+      "writtenOn": "2015-03-11T21:45:10Z",
+      "side": 1,
+      "message": "Since this is the same as line 283, can we just move it out of the if/else?",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 118
+      },
+      "revId": "ec07e3f53a67449366a3a8d2f1aaa4f06bc890e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
