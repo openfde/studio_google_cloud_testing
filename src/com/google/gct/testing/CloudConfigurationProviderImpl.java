@@ -19,6 +19,7 @@ import com.android.tools.idea.run.CloudConfiguration;
 import com.android.tools.idea.run.CloudConfiguration.Kind;
 import com.android.tools.idea.run.CloudConfigurationProvider;
 import com.android.tools.idea.sdk.IdeSdks;
+import com.glavsoft.viewer.Viewer;
 import com.google.api.services.storage.Storage;
 import com.google.api.services.storage.model.Buckets;
 import com.google.api.services.testing.model.AndroidDevice;
@@ -293,12 +294,20 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
         //if (createdDevice.getDeviceDetails().getConnectionInfo() != null) {
           String ipAddress = createdDevice.getDeviceDetails().getConnectionInfo().getIpAddress();
           Integer adbPort = createdDevice.getDeviceDetails().getConnectionInfo().getAdbPort();
+          Integer vncPort = createdDevice.getDeviceDetails().getConnectionInfo().getVncPort();
+          String vncPassword = createdDevice.getDeviceDetails().getConnectionInfo().getVncPassword();
+          //TODO: Remove this temporary password.
+          if ("abc".length() > 1) {
+            vncPassword = "zeecloud";
+          }
           System.out.println("Device ready with IP address:port " + ipAddress + ":" + adbPort);
           Runtime rt = Runtime.getRuntime();
           //Process startServer = rt.exec("./adb start-server", null, dir);
           //startServer.waitFor();
           Process connect = rt.exec("./adb connect " + ipAddress + ":" + adbPort, null, dir);
           connect.waitFor();
+          String[] viewerArgs = new String[]{"-port=" + vncPort, "-host=" + ipAddress, "-password=" + vncPassword, "-fullScreen=false"};
+          Viewer.main(viewerArgs);
           return;
         }
         Thread.sleep(POLLING_INTERVAL);
