@@ -20,7 +20,7 @@ import com.android.tools.idea.run.CloudConfiguration;
 import com.android.tools.idea.run.CloudConfiguration.Kind;
 import com.android.tools.idea.run.CloudConfigurationProvider;
 import com.android.tools.idea.sdk.IdeSdks;
-//import com.glavsoft.viewer.Viewer;
+import com.glavsoft.viewer.Viewer;
 import com.google.api.client.util.Maps;
 import com.google.api.client.util.Sets;
 import com.google.api.services.storage.Storage;
@@ -344,8 +344,8 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
           Process unlock = rt.exec("./adb -s " + deviceAddress + " wait-for-device shell input keyevent 82" , null, dir);
           unlock.waitFor();
           // Open the VNC window for the cloud device.
-          //String[] viewerArgs = new String[]{"-port=" + vncPort, "-host=" + ipAddress, "-password=" + vncPassword, "-fullScreen=false"};
-          //Viewer.main(viewerArgs);
+          String[] viewerArgs = new String[]{"-port=" + vncPort, "-host=" + ipAddress, "-password=" + vncPassword, "-fullScreen=false"};
+          Viewer.main(viewerArgs);
           return;
         }
         Thread.sleep(POLLING_INTERVAL);
