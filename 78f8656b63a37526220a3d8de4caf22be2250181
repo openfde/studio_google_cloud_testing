@@ -22,6 +22,30 @@
       "revId": "78f8656b63a37526220a3d8de4caf22be2250181",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03868e96_60d8d272",
+        "filename": "src/com/google/gct/testing/CloudConfigurationProviderImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1052828
+      },
+      "writtenOn": "2015-04-08T19:35:08Z",
+      "side": 1,
+      "message": "To align the CLs, updated the corresponding Android Studio plugin CL https://android-review.googlesource.com/#/c/145822",
+      "parentUuid": "a3eea234_c95ba4da",
+      "range": {
+        "startLine": 68,
+        "startChar": 52,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "revId": "78f8656b63a37526220a3d8de4caf22be2250181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
