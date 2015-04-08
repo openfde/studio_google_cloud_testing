@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3eea234_c95ba4da",
+        "filename": "src/com/google/gct/testing/CloudConfigurationProviderImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1010055
+      },
+      "writtenOn": "2015-04-08T18:54:23Z",
+      "side": 1,
+      "message": "doesn\u0027t implement supportsDebugging",
+      "range": {
+        "startLine": 68,
+        "startChar": 52,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "revId": "78f8656b63a37526220a3d8de4caf22be2250181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
