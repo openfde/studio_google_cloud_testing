@@ -376,6 +376,18 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
     }
   }
 
+  @Nullable
+  @Override
+  public String getCloudDeviceConfiguration(IDevice device) {
+    String encodedConfigurationInstance = device instanceof GhostCloudDevice
+                                          ? ((GhostCloudDevice)device).getEncodedConfigurationInstance()
+                                          : serialNumberToConfigurationInstance.get(device.getSerialNumber());
+    if (encodedConfigurationInstance != null) {
+      return ConfigurationInstance.parseFromEncodedString(encodedConfigurationInstance).getResultsViewerDisplayString();
+    }
+    return null;
+  }
+
   private void showCloudDevicePollingError(Exception e, String deviceId) {
     CloudTestingUtils.showErrorMessage(null, "Error polling for a cloud device", "Failed to connect to a cloud device!\n" +
                                                                                  "Exception while polling for a cloud device\n\n" +
