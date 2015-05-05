@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d19f971_59c3a3dc",
+        "filename": "src/com/google/gct/testing/CloudConfigurationProviderImpl.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1010055
+      },
+      "writtenOn": "2015-05-05T22:43:32Z",
+      "side": 1,
+      "message": "This is missing..",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "66ad2980c3165fc1e1564065db4983cd8f370fc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
