@@ -56,6 +56,7 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
     private volatile boolean isStoppingProcess;
     private SwingViewerWindow viewerWindow;
     protected String connectionString;
+    protected String configurationName;
     protected Protocol workingProtocol;
     protected Socket workingSocket;
     protected ProtocolSettings rfbSettings;
@@ -105,7 +106,7 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
             clipboardController.setEnabled(rfbSettings.isAllowClipboardTransfer());
             rfbSettings.addListener(clipboardController);
             viewerWindow = viewerWindowFactory.createViewerWindow(
-                    workingProtocol, rfbSettings, uiSettings, connectionString, presenter);
+                    workingProtocol, rfbSettings, uiSettings, connectionString, configurationName, presenter);
 
             workingProtocol.startNormalHandling(this, viewerWindow.getSurface(), clipboardController);
             presenter.showMessage("Started");
@@ -222,6 +223,11 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
     @Override
     public void setConnectionString(String connectionString) {
         this.connectionString = connectionString;
+    }
+
+    @Override
+    public void setConfigurationName(String configurationName) {
+        this.configurationName = configurationName;
     }
 
     /**
