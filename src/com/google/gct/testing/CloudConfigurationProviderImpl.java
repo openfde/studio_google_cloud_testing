@@ -459,6 +459,12 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
     return new DefaultExecutionResult(console, runningState.getProcessHandler());
   }
 
+  @Override
+  protected boolean canBeEnabled() {
+    //TODO: Consult some external source to decide enableability.
+    return true;
+  }
+
   private void performTestsInCloud(final CloudConfigurationImpl cloudTestingConfiguration, final String cloudProjectId,
                                    final AndroidRunningState runningState, final GoogleCloudTestingResultParser cloudResultParser,
                                    final CloudMatrixExecutionCancellator matrixExecutionCancellator) {
