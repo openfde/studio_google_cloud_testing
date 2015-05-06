@@ -67,6 +67,7 @@ public class SwingViewerWindow implements IChangeSettingsListener {
     private final boolean isApplet;
     private Viewer viewer;
     private String connectionString;
+    private String configurationName;
     private ConnectionPresenter presenter;
     private Rectangle oldContainerBounds;
 	private volatile boolean isFullScreen;
@@ -82,7 +83,7 @@ public class SwingViewerWindow implements IChangeSettingsListener {
     private List<JComponent> kbdButtons;
 
     public SwingViewerWindow(Protocol workingProtocol, ProtocolSettings rfbSettings, UiSettings uiSettings, Surface surface,
-                             boolean isSeparateFrame, boolean isApplet, Viewer viewer, String connectionString,
+                             boolean isSeparateFrame, boolean isApplet, Viewer viewer, String connectionString, String configurationName,
                              ConnectionPresenter presenter) {
         this.workingProtocol = workingProtocol;
         this.rfbSettings = rfbSettings;
@@ -92,6 +93,7 @@ public class SwingViewerWindow implements IChangeSettingsListener {
         this.isApplet = isApplet;
         this.viewer = viewer;
         this.connectionString = connectionString;
+        this.configurationName = configurationName;
         this.presenter = presenter;
         createContainer(surface, isApplet, viewer);
 /*
@@ -224,10 +226,10 @@ public class SwingViewerWindow implements IChangeSettingsListener {
     }
 
     private void updateWindowTitle() {
-        if (isSeparateFrame) {
-			//frame.setTitle(remoteDesktopName + " [zoom: " + uiSettings.getScalePercentFormatted() + "%]");
-          frame.setTitle("Google Cloud Android Device: " + connectionString); //marissamm added
-		}
+      if (isSeparateFrame) {
+	//frame.setTitle(remoteDesktopName + " [zoom: " + uiSettings.getScalePercentFormatted() + "%]");
+	frame.setTitle(connectionString + " | " + configurationName);
+      }
     }
 
 	private void internalPack(Dimension outerPanelOldSize) {

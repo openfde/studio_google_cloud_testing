@@ -43,4 +43,6 @@ public interface RfbConnectionWorker extends ConnectionWorker<Void> {
 
     void setConnectionString(String connectionString);
 
+    void setConfigurationName(String configurationName);
+
 }
