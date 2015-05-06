@@ -30,6 +30,7 @@ import com.glavsoft.viewer.swing.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.io.IOException;
@@ -44,6 +45,7 @@ import java.util.logging.Logger;
 @SuppressWarnings("serial")
 public class Viewer extends JApplet implements Runnable, WindowListener {
 
+  private final String myConfigurationName;
   private Logger logger;
   private int paramsMask;
   private boolean allowAppletInteractiveConnections;
@@ -57,27 +59,77 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
   private volatile boolean isAppletStopped = false;
   private ConnectionPresenter connectionPresenter;
 
+  public static class BlankViewer extends JApplet implements Runnable {
+    private final String myConfigurationName;
+    private JFrame blankFrame;
+    private WindowListener exitListener;
 
-  //public static void main(String[] args, Testing test, String projectId, String deviceId) {
-  public static void main(String[] args) {
+    public BlankViewer(String configurationName) {
+      myConfigurationName = configurationName;
+      exitListener = new WindowAdapter() {
+
+        @Override
+        public void windowClosing(WindowEvent e) {
+          int confirm = JOptionPane.showOptionDialog(blankFrame, "Are you sure you want to close the window? Closing the window will delete the Google Cloud instance.", "Exit Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+          if (confirm == 0) {
+            System.out.println("exiting");
+            blankFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+          }
+        }
+      };
+    }
+
+    @Override
+    public void start() {
+      super.start();
+    }
+
+
+    @Override
+    public void run() {
+      blankFrame = new JFrame("Launching Cloud Device");
+      blankFrame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+      blankFrame.addWindowListener(exitListener);
+      JLabel infoLabel = new JLabel("Launching " + myConfigurationName, SwingConstants.CENTER);
+      infoLabel.setPreferredSize(new Dimension(600,100));
+
+      blankFrame.getContentPane().add(infoLabel, BorderLayout.CENTER);
+
+      blankFrame.pack();
+      blankFrame.setVisible(true);
+    }
+
+    public void closeWindow() {
+      blankFrame.removeWindowListener(exitListener);
+      blankFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+      blankFrame.dispatchEvent(new WindowEvent(blankFrame, WindowEvent.WINDOW_CLOSING));
+    }
+  }
+
+  public static BlankViewer showBlankViewer(String configurationName) {
+    BlankViewer blankViewer = new BlankViewer(configurationName);
+    SwingUtilities.invokeLater(blankViewer);
+    return blankViewer;
+  }
+
+  public static void showViewer(String[] args, String configurationName) {
     Parser parser = new Parser();
     ParametersHandler.completeParserOptions(parser);
     parser.parse(args);
-
-    // TODO(marissamm): Poll for device
 
     if (parser.isSet(ParametersHandler.ARG_HELP)) {
       printUsage(parser.optionsUsage());
       System.exit(0);
     }
 
-    Viewer viewer = new Viewer(parser);
+    Viewer viewer = new Viewer(parser, configurationName);
     SwingUtilities.invokeLater(viewer);
-
-    //Device device = test.projects().devices().get(projectId, deviceId);
-
   }
-  
+
+  public boolean isStillConnected(String deviceId) {
+    return true;
+  }
+
   public static void printUsage(String additional) {
     System.out.println("Usage: java -jar (progfilename) [hostname [port_number]] [Options]\n" +
         "    or\n"+
@@ -88,15 +140,16 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
         "Both option name and option value are case insensitive.");
   }
 
-  public Viewer() {
+  public Viewer(String configurationName) {
+    myConfigurationName = configurationName;
     logger = Logger.getLogger(getClass().getName());
     connectionParams = new ConnectionParams();
     settings = ProtocolSettings.getDefaultSettings();
     uiSettings = new UiSettings();
   }
 
-  private Viewer(Parser parser) {
-    this();
+  private Viewer(Parser parser, String configurationName) {
+    this(configurationName);
     setLoggingLevel(parser.isSet(ParametersHandler.ARG_VERBOSE) ? Level.FINE :
         parser.isSet(ParametersHandler.ARG_VERBOSE_MORE) ? Level.FINER :
             Level.INFO);
@@ -216,7 +269,7 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     SwingViewerWindowFactory viewerWindowFactory = new SwingViewerWindowFactory(isSeparateFrame, isApplet, this);
     connectionPresenter.setConnectionWorkerFactory(new SwingConnectionWorkerFactory(passwordFromParams, connectionPresenter, viewerWindowFactory));
     connectionPresenter.addModel("ConnectionParamsModel", connectionParams);
-    connectionPresenter.startConnection(settings, uiSettings, paramsMask);
+    connectionPresenter.startConnection(settings, uiSettings, paramsMask, myConfigurationName);
     String hostName = connectionParams.hostName;
     try {
       //setConnectionInProgress(true);
