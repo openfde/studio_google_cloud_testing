@@ -21,6 +21,7 @@ import com.android.tools.idea.run.CloudConfiguration.Kind;
 import com.android.tools.idea.run.CloudConfigurationProvider;
 import com.android.tools.idea.sdk.IdeSdks;
 import com.glavsoft.viewer.Viewer;
+import com.glavsoft.viewer.Viewer.BlankViewer;
 import com.google.api.client.util.Maps;
 import com.google.api.client.util.Sets;
 import com.google.api.services.storage.Storage;
@@ -309,6 +310,9 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
     synchronized (ghostCloudDevices) {
       ghostCloudDevices.add(ghostCloudDevice);
     }
+    String configurationName =
+      ConfigurationInstance.parseFromEncodedString(ghostCloudDevice.getEncodedConfigurationInstance()).getResultsViewerDisplayString();
+    BlankViewer blankViewer = Viewer.showBlankViewer(configurationName);
     final long POLLING_INTERVAL = 10 * 1000; // 10 seconds
     final long INITIAL_TIMEOUT = 10 * 60 * 1000; // 10 minutes
     long stopTime = System.currentTimeMillis() + INITIAL_TIMEOUT;
@@ -349,7 +353,7 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
           unlock.waitFor();
           // Open the VNC window for the cloud device.
           String[] viewerArgs = new String[]{"-port=" + vncPort, "-host=" + ipAddress, "-password=" + vncPassword, "-fullScreen=false"};
-          Viewer.main(viewerArgs);
+          Viewer.showViewer(viewerArgs, configurationName);
           return;
         }
         Thread.sleep(POLLING_INTERVAL);
@@ -365,6 +369,7 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
       synchronized (ghostCloudDevices) {
         ghostCloudDevices.remove(ghostCloudDevice);
       }
+      blankViewer.closeWindow();
     }
   }
 
