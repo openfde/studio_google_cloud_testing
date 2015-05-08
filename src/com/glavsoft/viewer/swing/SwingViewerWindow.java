@@ -78,13 +78,15 @@ public class SwingViewerWindow implements IChangeSettingsListener {
     private ProtocolSettings rfbSettings;
     private UiSettings uiSettings;
     private Protocol workingProtocol;
+    private final Viewer.KeepAliveThread keepAliveThread;
 
     private boolean isZoomToFitSelected;
     private List<JComponent> kbdButtons;
 
-    public SwingViewerWindow(Protocol workingProtocol, ProtocolSettings rfbSettings, UiSettings uiSettings, Surface surface,
-                             boolean isSeparateFrame, boolean isApplet, Viewer viewer, String connectionString, String configurationName,
-                             ConnectionPresenter presenter) {
+    public SwingViewerWindow(Viewer.KeepAliveThread keepAliveThread, Protocol workingProtocol, ProtocolSettings rfbSettings,
+			     UiSettings uiSettings, Surface surface, boolean isSeparateFrame, boolean isApplet, Viewer viewer,
+			     String connectionString, String configurationName, ConnectionPresenter presenter) {
+      	this.keepAliveThread = keepAliveThread;
         this.workingProtocol = workingProtocol;
         this.rfbSettings = rfbSettings;
         this.uiSettings = uiSettings;
@@ -165,6 +167,7 @@ public class SwingViewerWindow implements IChangeSettingsListener {
             int confirm = JOptionPane.showOptionDialog(frame, "Are you sure you want to close the window? Closing the window will delete the Google Cloud instance.", "Exit Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
             if (confirm == 0) {
               System.out.println("exiting");
+	      keepAliveThread.interrupt();
               //TODO(marissamm): Call DeleteDevice
               frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             }
