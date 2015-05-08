@@ -57,6 +57,7 @@ public class ConnectionPresenter extends Presenter {
     private ProtocolSettings rfbSettings;
     private UiSettings uiSettings;
     private String configurationName;
+    private Viewer.KeepAliveThread keepAliveThread;
     private final Logger logger;
     private RfbConnectionWorker rfbConnectionWorker;
     private AbstractConnectionWorkerFactory connectionWorkerFactory;
@@ -69,9 +70,10 @@ public class ConnectionPresenter extends Presenter {
         logger = Logger.getLogger(getClass().getName());
     }
 
-    public void startConnection(ProtocolSettings rfbSettings, UiSettings uiSettings, int paramSettingsMask, String configurationName)
-            throws IllegalStateException {
+    public void startConnection(ProtocolSettings rfbSettings, UiSettings uiSettings, int paramSettingsMask, String configurationName,
+                                Viewer.KeepAliveThread keepAliveThread) throws IllegalStateException {
         this.configurationName = configurationName;
+        this.keepAliveThread = keepAliveThread;
         this.rfbSettings = rfbSettings;
         this.uiSettings = uiSettings;
         if ( ! isModelRegisteredByName(CONNECTION_PARAMS_MODEL)) {
@@ -162,9 +164,9 @@ public class ConnectionPresenter extends Presenter {
         rfbConnectionWorker.setWorkingSocket(workingSocket);
         rfbConnectionWorker.setRfbSettings(rfbSettings);
         rfbConnectionWorker.setUiSettings(uiSettings);
-        rfbConnectionWorker.setConnectionString(
-                getModelProperty(PROPERTY_HOST_NAME) + ":" + getModelProperty(PROPERTY_RFB_PORT_NUMBER));
+        rfbConnectionWorker.setConnectionString(getModelProperty(PROPERTY_HOST_NAME) + ":" + getModelProperty(PROPERTY_RFB_PORT_NUMBER));
         rfbConnectionWorker.setConfigurationName(configurationName);
+        rfbConnectionWorker.setKeepAliveThread(keepAliveThread);
         rfbConnectionWorker.execute();
     }
 
