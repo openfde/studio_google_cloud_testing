@@ -349,7 +349,7 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
           unlock.waitFor();
           // Open the VNC window for the cloud device.
           String[] viewerArgs = new String[]{"-port=" + vncPort, "-host=" + ipAddress, "-password=" + vncPassword, "-fullScreen=false"};
-          Viewer.showViewer(viewerArgs, configurationName);
+          Viewer.showViewer(viewerArgs, configurationName, lastCloudProjectId, createdDevice.getId());
           return;
         }
         Thread.sleep(POLLING_INTERVAL);
