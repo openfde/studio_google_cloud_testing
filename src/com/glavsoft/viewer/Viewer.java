@@ -27,6 +27,7 @@ package com.glavsoft.viewer;
 import com.glavsoft.rfb.protocol.ProtocolSettings;
 import com.glavsoft.viewer.cli.Parser;
 import com.glavsoft.viewer.swing.*;
+import com.google.gct.testing.launcher.CloudAuthenticator;
 
 import javax.swing.*;
 import java.awt.*;
@@ -45,6 +46,7 @@ import java.util.logging.Logger;
 @SuppressWarnings("serial")
 public class Viewer extends JApplet implements Runnable, WindowListener {
 
+  private final KeepAliveThread myKeepAliveThread;
   private final String myConfigurationName;
   private Logger logger;
   private int paramsMask;
@@ -58,6 +60,36 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
   private final UiSettings uiSettings;
   private volatile boolean isAppletStopped = false;
   private ConnectionPresenter connectionPresenter;
+
+  public class KeepAliveThread extends Thread {
+    private final String cloudProjectId;
+    private final String cloudDeviceId;
+
+
+    private KeepAliveThread(String cloudProjectId, String cloudDeviceId) {
+      this.cloudProjectId = cloudProjectId;
+      this.cloudDeviceId = cloudDeviceId;
+    }
+
+    @Override
+    public void run() {
+      while (true) {
+        try {
+          CloudAuthenticator.getTest().projects().devices().keepalive(cloudProjectId, cloudDeviceId);
+        }
+        catch (Exception e) {
+          e.printStackTrace();
+        }
+        try {
+          Thread.sleep(2*60*1000); // 2 minutes
+        }
+        catch (InterruptedException e) {
+          e.printStackTrace();
+          return;
+        }
+      }
+    }
+  }
 
   public static class BlankViewer extends JApplet implements Runnable {
     private final String myConfigurationName;
@@ -112,7 +144,7 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     return blankViewer;
   }
 
-  public static void showViewer(String[] args, String configurationName) {
+  public static void showViewer(String[] args, String configurationName, String cloudProjectId, String cloudDeviceId) {
     Parser parser = new Parser();
     ParametersHandler.completeParserOptions(parser);
     parser.parse(args);
@@ -122,7 +154,7 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
       System.exit(0);
     }
 
-    Viewer viewer = new Viewer(parser, configurationName);
+    Viewer viewer = new Viewer(parser, configurationName, cloudProjectId, cloudDeviceId);
     SwingUtilities.invokeLater(viewer);
   }
 
@@ -140,7 +172,8 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
         "Both option name and option value are case insensitive.");
   }
 
-  public Viewer(String configurationName) {
+  public Viewer(String configurationName, String cloudProjectId, String cloudDeviceId) {
+    myKeepAliveThread = new KeepAliveThread(cloudProjectId, cloudDeviceId);
     myConfigurationName = configurationName;
     logger = Logger.getLogger(getClass().getName());
     connectionParams = new ConnectionParams();
@@ -148,8 +181,8 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     uiSettings = new UiSettings();
   }
 
-  private Viewer(Parser parser, String configurationName) {
-    this(configurationName);
+  private Viewer(Parser parser, String configurationName, String cloudProjectId, String cloudDeviceId) {
+    this(configurationName, cloudProjectId, cloudDeviceId);
     setLoggingLevel(parser.isSet(ParametersHandler.ARG_VERBOSE) ? Level.FINE :
         parser.isSet(ParametersHandler.ARG_VERBOSE_MORE) ? Level.FINER :
             Level.INFO);
@@ -263,13 +296,14 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
 
   @Override
   public void run() {
+    myKeepAliveThread.start();
     final boolean hasJsch = checkJsch();
     final boolean allowInteractive = allowAppletInteractiveConnections || ! isApplet;
     connectionPresenter = new ConnectionPresenter(hasJsch, allowInteractive);
     SwingViewerWindowFactory viewerWindowFactory = new SwingViewerWindowFactory(isSeparateFrame, isApplet, this);
     connectionPresenter.setConnectionWorkerFactory(new SwingConnectionWorkerFactory(passwordFromParams, connectionPresenter, viewerWindowFactory));
     connectionPresenter.addModel("ConnectionParamsModel", connectionParams);
-    connectionPresenter.startConnection(settings, uiSettings, paramsMask, myConfigurationName);
+    connectionPresenter.startConnection(settings, uiSettings, paramsMask, myConfigurationName, myKeepAliveThread);
     String hostName = connectionParams.hostName;
     try {
       //setConnectionInProgress(true);

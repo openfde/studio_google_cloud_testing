@@ -61,6 +61,7 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
     protected Socket workingSocket;
     protected ProtocolSettings rfbSettings;
     protected UiSettings uiSettings;
+    protected Viewer.KeepAliveThread keepAliveThread;
 
     @Override
     public Void doInBackground() throws Exception {
@@ -105,7 +106,7 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
                     new ClipboardControllerImpl(workingProtocol, rfbSettings.getRemoteCharsetName());
             clipboardController.setEnabled(rfbSettings.isAllowClipboardTransfer());
             rfbSettings.addListener(clipboardController);
-            viewerWindow = viewerWindowFactory.createViewerWindow(
+            viewerWindow = viewerWindowFactory.createViewerWindow(keepAliveThread,
                     workingProtocol, rfbSettings, uiSettings, connectionString, configurationName, presenter);
 
             workingProtocol.startNormalHandling(this, viewerWindow.getSurface(), clipboardController);
@@ -228,6 +229,11 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
     @Override
     public void setConfigurationName(String configurationName) {
         this.configurationName = configurationName;
+    }
+
+    @Override
+    public void setKeepAliveThread(Viewer.KeepAliveThread keepAliveThread) {
+        this.keepAliveThread = keepAliveThread;
     }
 
     /**
