@@ -21,12 +21,13 @@ public class SwingViewerWindowFactory {
         this.viewer = viewer;
     }
 
-    public SwingViewerWindow createViewerWindow(Protocol workingProtocol,
+    public SwingViewerWindow createViewerWindow(Viewer.KeepAliveThread keepAliveThread, Protocol workingProtocol,
                                                 ProtocolSettings rfbSettings, UiSettings uiSettings,
                                                 String connectionString, String configurationName, ConnectionPresenter presenter) {
         Surface surface = new Surface(workingProtocol, uiSettings.getScaleFactor(), uiSettings.getMouseCursorShape());
-        final SwingViewerWindow viewerWindow = new SwingViewerWindow(workingProtocol, rfbSettings, uiSettings,
-                surface, isSeparateFrame, isApplet, viewer, connectionString, configurationName, presenter);
+        final SwingViewerWindow viewerWindow = new SwingViewerWindow(keepAliveThread, workingProtocol, rfbSettings,
+                                                                     uiSettings, surface, isSeparateFrame, isApplet, viewer,
+                                                                     connectionString, configurationName, presenter);
         surface.setViewerWindow(viewerWindow);
         viewerWindow.setRemoteDesktopName(workingProtocol.getRemoteDesktopName());
         rfbSettings.addListener(viewerWindow);
