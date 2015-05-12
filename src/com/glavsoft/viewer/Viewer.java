@@ -27,7 +27,9 @@ package com.glavsoft.viewer;
 import com.glavsoft.rfb.protocol.ProtocolSettings;
 import com.glavsoft.viewer.cli.Parser;
 import com.glavsoft.viewer.swing.*;
+import com.google.gct.testing.GhostCloudDevice;
 import com.google.gct.testing.launcher.CloudAuthenticator;
+import com.google.gct.testing.ui.BlankVncWindowCallback;
 
 import javax.swing.*;
 import java.awt.*;
@@ -92,12 +94,24 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
   }
 
   public static class BlankViewer extends JApplet implements Runnable {
+    private final GhostCloudDevice myGhostCloudDevice;
     private final String myConfigurationName;
+    private final String myProjectId;
+    private final String myDeviceId;
+    private final BlankVncWindowCallback myBlankVncWindowCallback;
     private JFrame blankFrame;
     private WindowListener exitListener;
 
-    public BlankViewer(String configurationName) {
+    public BlankViewer(GhostCloudDevice ghostCloudDevice,
+                       String configurationName,
+                       String projectId,
+                       String deviceId,
+                       final BlankVncWindowCallback blankVncWindowCallback) {
+      myGhostCloudDevice = ghostCloudDevice;
       myConfigurationName = configurationName;
+      myProjectId = projectId;
+      myDeviceId = deviceId;
+      myBlankVncWindowCallback = blankVncWindowCallback;
       exitListener = new WindowAdapter() {
 
         @Override
@@ -105,6 +119,13 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
           int confirm = JOptionPane.showOptionDialog(blankFrame, "Are you sure you want to close the window? Closing the window will delete the Google Cloud instance.", "Exit Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
           if (confirm == 0) {
             System.out.println("exiting");
+            try {
+              CloudAuthenticator.getTest().projects().device().delete(myProjectId, myDeviceId);
+            }
+            catch (Exception exception) {
+              exception.printStackTrace();
+            }
+            blankVncWindowCallback.closedWindowForGhostDevice(myGhostCloudDevice);
             blankFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
           }
         }
@@ -138,8 +159,12 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     }
   }
 
-  public static BlankViewer showBlankViewer(String configurationName) {
-    BlankViewer blankViewer = new BlankViewer(configurationName);
+  public static BlankViewer showBlankViewer(GhostCloudDevice ghostCloudDevice,
+                                            String configurationName,
+                                            String cloudProjectId,
+                                            String deviceId,
+                                            BlankVncWindowCallback blankVncWindowCallback) {
+    BlankViewer blankViewer = new BlankViewer(ghostCloudDevice, configurationName, cloudProjectId, deviceId, blankVncWindowCallback);
     SwingUtilities.invokeLater(blankViewer);
     return blankViewer;
   }
