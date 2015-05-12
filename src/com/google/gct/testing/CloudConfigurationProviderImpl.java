@@ -45,6 +45,7 @@ import com.google.gct.testing.results.GoogleCloudTestListener;
 import com.google.gct.testing.results.GoogleCloudTestResultsConnectionUtil;
 import com.google.gct.testing.results.GoogleCloudTestingResultParser;
 import com.google.gct.testing.util.CloudTestingTracking;
+import com.google.gct.testing.ui.BlankVncWindowCallback;
 import com.intellij.execution.DefaultExecutionResult;
 import com.intellij.execution.ExecutionException;
 import com.intellij.execution.ExecutionResult;
@@ -322,7 +323,15 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
     }
     String configurationName =
       ConfigurationInstance.parseFromEncodedString(ghostCloudDevice.getEncodedConfigurationInstance()).getResultsViewerDisplayString();
-    BlankViewer blankViewer = Viewer.showBlankViewer(configurationName);
+    BlankViewer blankViewer = Viewer.showBlankViewer(ghostCloudDevice, configurationName, lastCloudProjectId, device.getId(),
+                                                     new BlankVncWindowCallback() {
+      @Override
+      public void closedWindowForGhostDevice(GhostCloudDevice ghostCloudDevice) {
+        synchronized (ghostCloudDevices) {
+          ghostCloudDevices.remove(ghostCloudDevice);
+        }
+      }
+    });
     final long POLLING_INTERVAL = 10 * 1000; // 10 seconds
     final long INITIAL_TIMEOUT = 10 * 60 * 1000; // 10 minutes
     long stopTime = System.currentTimeMillis() + INITIAL_TIMEOUT;
@@ -330,6 +339,12 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
     File dir = new File(sdkPath);
     try {
       while (System.currentTimeMillis() < stopTime) {
+        synchronized (ghostCloudDevices) {
+          if (!ghostCloudDevices.contains(ghostCloudDevice)) {
+            // Blank VNC window was closed, so stop waiting for the device.
+            return;
+          }
+        }
         createdDevice = getTest().projects().devices().get(lastCloudProjectId, createdDevice.getId()).execute();
         System.out.println("Polling for device... (time: " + System.currentTimeMillis() + ", status: " + createdDevice.getState() + ")");
         if (createdDevice.getState().equals("DEVICE_ERROR")) {
