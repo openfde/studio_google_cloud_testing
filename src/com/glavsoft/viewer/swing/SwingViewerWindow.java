@@ -168,7 +168,6 @@ public class SwingViewerWindow implements IChangeSettingsListener {
             if (confirm == 0) {
               System.out.println("exiting");
 	      keepAliveThread.interrupt();
-              //TODO(marissamm): Call DeleteDevice
               frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             }
           }
