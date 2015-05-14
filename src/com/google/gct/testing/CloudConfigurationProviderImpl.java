@@ -326,7 +326,7 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
     }
     String configurationName =
       ConfigurationInstance.parseFromEncodedString(ghostCloudDevice.getEncodedConfigurationInstance()).getResultsViewerDisplayString();
-    BlankViewer blankViewer = Viewer.showBlankViewer(ghostCloudDevice, configurationName, lastCloudProjectId, device.getId(),
+    BlankViewer blankViewer = Viewer.showBlankViewer(ghostCloudDevice, configurationName, lastCloudProjectId, createdDevice.getId(),
                                                      new BlankVncWindowCallback() {
       @Override
       public void closedWindowForGhostDevice(GhostCloudDevice ghostCloudDevice) {
