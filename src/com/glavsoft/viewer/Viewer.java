@@ -45,6 +45,8 @@ import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import static com.google.gct.testing.launcher.CloudAuthenticator.getTest;
+
 @SuppressWarnings("serial")
 public class Viewer extends JApplet implements Runnable, WindowListener {
 
@@ -77,16 +79,18 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     public void run() {
       while (true) {
         try {
-          CloudAuthenticator.getTest().projects().devices().keepalive(cloudProjectId, cloudDeviceId);
-        }
-        catch (Exception e) {
+          getTest().projects().devices().keepalive(cloudProjectId, cloudDeviceId);
+        } catch (Exception e) {
           e.printStackTrace();
         }
         try {
           Thread.sleep(2*60*1000); // 2 minutes
-        }
-        catch (InterruptedException e) {
-          e.printStackTrace();
+        } catch (InterruptedException e) {
+          try {
+            getTest().projects().device().delete(cloudProjectId, cloudDeviceId);
+          } catch (Exception exception) {
+            exception.printStackTrace();
+          }
           return;
         }
       }
@@ -98,7 +102,6 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     private final String myConfigurationName;
     private final String myProjectId;
     private final String myDeviceId;
-    private final BlankVncWindowCallback myBlankVncWindowCallback;
     private JFrame blankFrame;
     private WindowListener exitListener;
 
@@ -111,16 +114,14 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
       myConfigurationName = configurationName;
       myProjectId = projectId;
       myDeviceId = deviceId;
-      myBlankVncWindowCallback = blankVncWindowCallback;
       exitListener = new WindowAdapter() {
-
         @Override
         public void windowClosing(WindowEvent e) {
           int confirm = JOptionPane.showOptionDialog(blankFrame, "Are you sure you want to close the window? Closing the window will delete the Google Cloud instance.", "Exit Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
           if (confirm == 0) {
             System.out.println("exiting");
             try {
-              CloudAuthenticator.getTest().projects().device().delete(myProjectId, myDeviceId);
+              getTest().projects().device().delete(myProjectId, myDeviceId);
             }
             catch (Exception exception) {
               exception.printStackTrace();
