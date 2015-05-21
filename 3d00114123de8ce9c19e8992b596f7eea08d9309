@@ -22,6 +22,30 @@
       "revId": "3d00114123de8ce9c19e8992b596f7eea08d9309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd1ca521_a51e4817",
+        "filename": "src/com/google/gct/testing/CloudTestingUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1052828
+      },
+      "writtenOn": "2015-05-21T21:57:40Z",
+      "side": 1,
+      "message": "Yes, error messages are generic. For example, \"Error launching a cloud device\" or \"Error retrieving android device catalog\".",
+      "parentUuid": "0d031dc0_fe65791b",
+      "range": {
+        "startLine": 132,
+        "startChar": 85,
+        "endLine": 132,
+        "endChar": 101
+      },
+      "revId": "3d00114123de8ce9c19e8992b596f7eea08d9309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
