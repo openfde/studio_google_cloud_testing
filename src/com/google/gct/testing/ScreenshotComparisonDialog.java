@@ -15,6 +15,7 @@
  */
 package com.google.gct.testing;
 
+import com.android.tools.idea.stats.UsageTracker;
 import com.google.common.base.Function;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Ordering;
@@ -22,6 +23,7 @@ import com.google.gct.testing.ui.AddCompareScreenshotPanel;
 import com.google.gct.testing.ui.AddScreenshotListener;
 import com.google.gct.testing.ui.WipePanel;
 import com.google.gct.testing.ui.WipePanelCallback;
+import com.google.gct.testing.util.CloudTestingTracking;
 import com.intellij.execution.testframework.AbstractTestProxy;
 import com.intellij.icons.AllIcons;
 import com.intellij.openapi.actionSystem.AnAction;
@@ -96,6 +98,9 @@ public class ScreenshotComparisonDialog {
   }
 
   public void showDialog() {
+    UsageTracker.getInstance().trackEvent(
+      CloudTestingTracking.CLOUD_TESTING, CloudTestingTracking.COMPARE_SCREENSHOTS_OPENED, CloudTestingTracking.SESSION_LABEL, null);
+
     DialogBuilder builder = new DialogBuilder(myProject);
     builder.setCenterPanel(myPanel);
     builder.setPreferredFocusComponent(myLeftHeaderPanel);
