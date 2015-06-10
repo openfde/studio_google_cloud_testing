@@ -79,7 +79,7 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     public void run() {
       while (true) {
         try {
-          getTest().projects().devices().keepalive(cloudProjectId, cloudDeviceId);
+          getTest().projects().devices().keepalive(cloudProjectId, cloudDeviceId).execute();
         } catch (Exception e) {
           e.printStackTrace();
         }
@@ -87,7 +87,7 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
           Thread.sleep(2*60*1000); // 2 minutes
         } catch (InterruptedException e) {
           try {
-            getTest().projects().device().delete(cloudProjectId, cloudDeviceId);
+            getTest().projects().devices().delete(cloudProjectId, cloudDeviceId).execute();
           } catch (Exception exception) {
             exception.printStackTrace();
           }
@@ -121,7 +121,7 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
           if (confirm == 0) {
             System.out.println("exiting");
             try {
-              getTest().projects().device().delete(myProjectId, myDeviceId);
+              getTest().projects().devices().delete(myProjectId, myDeviceId).execute();
             }
             catch (Exception exception) {
               exception.printStackTrace();
