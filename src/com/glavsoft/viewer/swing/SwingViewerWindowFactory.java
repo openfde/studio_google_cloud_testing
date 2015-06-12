@@ -3,6 +3,7 @@ package com.glavsoft.viewer.swing;
 import com.glavsoft.rfb.protocol.Protocol;
 import com.glavsoft.rfb.protocol.ProtocolSettings;
 import com.glavsoft.viewer.ConnectionPresenter;
+import com.glavsoft.viewer.KeepAliveThread;
 import com.glavsoft.viewer.UiSettings;
 import com.glavsoft.viewer.Viewer;
 
@@ -21,7 +22,7 @@ public class SwingViewerWindowFactory {
         this.viewer = viewer;
     }
 
-    public SwingViewerWindow createViewerWindow(Viewer.KeepAliveThread keepAliveThread, Protocol workingProtocol,
+    public SwingViewerWindow createViewerWindow(KeepAliveThread keepAliveThread, Protocol workingProtocol,
                                                 ProtocolSettings rfbSettings, UiSettings uiSettings,
                                                 String connectionString, String configurationName, ConnectionPresenter presenter) {
         Surface surface = new Surface(workingProtocol, uiSettings.getScaleFactor(), uiSettings.getMouseCursorShape());

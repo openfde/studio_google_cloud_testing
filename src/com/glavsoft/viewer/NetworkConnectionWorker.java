@@ -38,4 +38,7 @@ public interface NetworkConnectionWorker extends ConnectionWorker<Socket> {
     void setPresenter(ConnectionPresenter presenter);
 
     void setHasSshSupport(boolean hasSshSupport);
+
+    void setKeepAliveThread(KeepAliveThread keepAliveThread);
+
 }
