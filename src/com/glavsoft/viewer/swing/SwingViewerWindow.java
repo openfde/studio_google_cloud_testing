@@ -32,6 +32,7 @@ import com.glavsoft.rfb.protocol.ProtocolContext;
 import com.glavsoft.rfb.protocol.ProtocolSettings;
 import com.glavsoft.utils.Keymap;
 import com.glavsoft.viewer.ConnectionPresenter;
+import com.glavsoft.viewer.KeepAliveThread;
 import com.glavsoft.viewer.UiSettings;
 import com.glavsoft.viewer.Viewer;
 import com.glavsoft.viewer.swing.gui.OptionsDialog;
@@ -78,12 +79,12 @@ public class SwingViewerWindow implements IChangeSettingsListener {
     private ProtocolSettings rfbSettings;
     private UiSettings uiSettings;
     private Protocol workingProtocol;
-    private final Viewer.KeepAliveThread keepAliveThread;
+    private final KeepAliveThread keepAliveThread;
 
     private boolean isZoomToFitSelected;
     private List<JComponent> kbdButtons;
 
-    public SwingViewerWindow(Viewer.KeepAliveThread keepAliveThread, Protocol workingProtocol, ProtocolSettings rfbSettings,
+    public SwingViewerWindow(KeepAliveThread keepAliveThread, Protocol workingProtocol, ProtocolSettings rfbSettings,
 			     UiSettings uiSettings, Surface surface, boolean isSeparateFrame, boolean isApplet, Viewer viewer,
 			     String connectionString, String configurationName, ConnectionPresenter presenter) {
       	this.keepAliveThread = keepAliveThread;

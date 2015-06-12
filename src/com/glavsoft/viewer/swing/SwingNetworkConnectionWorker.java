@@ -45,7 +45,7 @@ public class SwingNetworkConnectionWorker extends SwingWorker<Socket, String> im
     private boolean hasSshSupport;
     private ConnectionParams connectionParams;
     private ConnectionPresenter presenter;
-
+    private KeepAliveThread keepAliveThread;
 
     public SwingNetworkConnectionWorker() {
         logger = Logger.getLogger(getClass().getName());
@@ -173,7 +173,13 @@ public class SwingNetworkConnectionWorker extends SwingWorker<Socket, String> im
     }
 
     @Override
+    public void setKeepAliveThread(KeepAliveThread keepAliveThread) {
+        this.keepAliveThread = keepAliveThread;
+    }
+
+    @Override
     public boolean cancel() {
+        keepAliveThread.setCrashed();
         return super.cancel(true);
     }
 }

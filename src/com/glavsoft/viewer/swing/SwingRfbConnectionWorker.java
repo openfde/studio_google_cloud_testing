@@ -61,7 +61,7 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
     protected Socket workingSocket;
     protected ProtocolSettings rfbSettings;
     protected UiSettings uiSettings;
-    protected Viewer.KeepAliveThread keepAliveThread;
+    private KeepAliveThread keepAliveThread;
 
     @Override
     public Void doInBackground() throws Exception {
@@ -201,8 +201,9 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
 			} catch (IOException e) { /*nop*/ }
 		}
 		if (viewerWindow != null) {
-            viewerWindow.close();
+                    viewerWindow.close();
 		}
+                keepAliveThread.setCrashed();
 		isStoppingProcess = false;
 	}
 
@@ -232,7 +233,7 @@ public class SwingRfbConnectionWorker extends SwingWorker<Void, String> implemen
     }
 
     @Override
-    public void setKeepAliveThread(Viewer.KeepAliveThread keepAliveThread) {
+    public void setKeepAliveThread(KeepAliveThread keepAliveThread) {
         this.keepAliveThread = keepAliveThread;
     }
 
