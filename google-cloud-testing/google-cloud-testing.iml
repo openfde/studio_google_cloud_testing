@@ -26,22 +26,13 @@
     <orderEntry type="module-library">
       <library>
         <CLASSES>
-          <root url="jar://$MODULE_DIR$/../tools/lib/google-api-services-developerprojects-v1-rev20140815212553-1.19.0.jar!/" />
+          <root url="jar://$MODULE_DIR$/../../tools/lib/google-api-services-developerprojects-v1-rev20140815212553-1.19.0.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />
       </library>
     </orderEntry>
     <orderEntry type="module" module-name="google-cloud-tools" />
-    <orderEntry type="module-library">
-      <library>
-        <CLASSES>
-          <root url="jar://$MODULE_DIR$/lib/google-api-services-toolresults-v1beta3-rev20150106-1.19.1.jar!/" />
-        </CLASSES>
-        <JAVADOC />
-        <SOURCES />
-      </library>
-    </orderEntry>
     <orderEntry type="module-library">
       <library>
         <CLASSES>
@@ -55,6 +46,15 @@
       <library>
         <CLASSES>
           <root url="jar://$MODULE_DIR$/lib/google-api-services-testing-v1-revsnapshot-1.20.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library">
+      <library>
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/lib/google-api-services-toolresults-v1beta3-rev20150106-1.19.1.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />
