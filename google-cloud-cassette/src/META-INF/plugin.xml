@@ -30,13 +30,9 @@
   <project-components>
   </project-components>
 
-  <depends>org.jetbrains.android</depends>
-  <depends>com.google.gct.login</depends>
-  <depends>com.google.gct</depends>
-
   <actions>
     <action id="GoogleCloudTesting.Cassette" class="com.google.gct.cassette.ui.CassetteAction" text="Cassette">
-      <add-to-group group-id="MainToolBar" anchor="first"/>
+      <add-to-group group-id="MainToolBar" anchor="last"/>
     </action>
   </actions>
 
