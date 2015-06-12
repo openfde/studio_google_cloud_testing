@@ -28,7 +28,6 @@ import com.glavsoft.rfb.protocol.ProtocolSettings;
 import com.glavsoft.viewer.cli.Parser;
 import com.glavsoft.viewer.swing.*;
 import com.google.gct.testing.GhostCloudDevice;
-import com.google.gct.testing.launcher.CloudAuthenticator;
 import com.google.gct.testing.ui.BlankVncWindowCallback;
 
 import javax.swing.*;
@@ -65,37 +64,6 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
   private volatile boolean isAppletStopped = false;
   private ConnectionPresenter connectionPresenter;
 
-  public class KeepAliveThread extends Thread {
-    private final String cloudProjectId;
-    private final String cloudDeviceId;
-
-
-    private KeepAliveThread(String cloudProjectId, String cloudDeviceId) {
-      this.cloudProjectId = cloudProjectId;
-      this.cloudDeviceId = cloudDeviceId;
-    }
-
-    @Override
-    public void run() {
-      while (true) {
-        try {
-          getTest().projects().devices().keepalive(cloudProjectId, cloudDeviceId).execute();
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
-        try {
-          Thread.sleep(2*60*1000); // 2 minutes
-        } catch (InterruptedException e) {
-          try {
-            getTest().projects().devices().delete(cloudProjectId, cloudDeviceId).execute();
-          } catch (Exception exception) {
-            exception.printStackTrace();
-          }
-          return;
-        }
-      }
-    }
-  }
 
   public static class BlankViewer extends JApplet implements Runnable {
     private final GhostCloudDevice myGhostCloudDevice;
@@ -180,12 +148,8 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
       System.exit(0);
     }
 
-    Viewer viewer = new Viewer(parser, configurationName, cloudProjectId, cloudDeviceId);
-    SwingUtilities.invokeLater(viewer);
-  }
-
-  public boolean isStillConnected(String deviceId) {
-    return true;
+    KeepAliveThread keepAliveThread = new KeepAliveThread(parser, configurationName, cloudProjectId, cloudDeviceId);
+    keepAliveThread.start();
   }
 
   public static void printUsage(String additional) {
@@ -198,8 +162,8 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
         "Both option name and option value are case insensitive.");
   }
 
-  public Viewer(String configurationName, String cloudProjectId, String cloudDeviceId) {
-    myKeepAliveThread = new KeepAliveThread(cloudProjectId, cloudDeviceId);
+  public Viewer(KeepAliveThread keepAliveThread, String configurationName, String cloudProjectId, String cloudDeviceId) {
+    myKeepAliveThread = keepAliveThread;
     myConfigurationName = configurationName;
     logger = Logger.getLogger(getClass().getName());
     connectionParams = new ConnectionParams();
@@ -207,8 +171,8 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     uiSettings = new UiSettings();
   }
 
-  private Viewer(Parser parser, String configurationName, String cloudProjectId, String cloudDeviceId) {
-    this(configurationName, cloudProjectId, cloudDeviceId);
+  public Viewer(KeepAliveThread keepAliveThread, Parser parser, String configurationName, String cloudProjectId, String cloudDeviceId) {
+    this(keepAliveThread, configurationName, cloudProjectId, cloudDeviceId);
     setLoggingLevel(parser.isSet(ParametersHandler.ARG_VERBOSE) ? Level.FINE :
         parser.isSet(ParametersHandler.ARG_VERBOSE_MORE) ? Level.FINER :
             Level.INFO);
@@ -322,7 +286,6 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
 
   @Override
   public void run() {
-    myKeepAliveThread.start();
     final boolean hasJsch = checkJsch();
     final boolean allowInteractive = allowAppletInteractiveConnections || ! isApplet;
     connectionPresenter = new ConnectionPresenter(hasJsch, allowInteractive);
