@@ -45,6 +45,6 @@ public interface RfbConnectionWorker extends ConnectionWorker<Void> {
 
     void setConfigurationName(String configurationName);
 
-    void setKeepAliveThread(Viewer.KeepAliveThread keepAliveThread);
+    void setKeepAliveThread(KeepAliveThread keepAliveThread);
 
 }
