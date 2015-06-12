@@ -13,18 +13,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.gct.cassette;
+package com.google.gct.cassette.ui;
 
+import com.intellij.openapi.actionSystem.ActionToolbar;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
+import com.intellij.openapi.actionSystem.Presentation;
+import com.intellij.openapi.actionSystem.ex.CustomComponentAction;
+
+import javax.swing.*;
 
 /**
  * Created by zhaoyan on 6/11/15.
  */
-public class CassetteAction extends AnAction {
+public class CassetteAction extends AnAction implements CustomComponentAction {
+
 
   @Override
   public void actionPerformed(AnActionEvent e) {
-    System.out.print("OK");
+    //System.out.print("OK");
+  }
+
+  @Override
+  public JComponent createCustomComponent(Presentation presentation) {
+    return new CassetteActionButton(this, presentation, presentation.getText(), ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE);
   }
 }
