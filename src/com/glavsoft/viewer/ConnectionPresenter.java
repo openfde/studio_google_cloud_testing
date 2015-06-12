@@ -57,7 +57,7 @@ public class ConnectionPresenter extends Presenter {
     private ProtocolSettings rfbSettings;
     private UiSettings uiSettings;
     private String configurationName;
-    private Viewer.KeepAliveThread keepAliveThread;
+    private KeepAliveThread keepAliveThread;
     private final Logger logger;
     private RfbConnectionWorker rfbConnectionWorker;
     private AbstractConnectionWorkerFactory connectionWorkerFactory;
@@ -71,7 +71,7 @@ public class ConnectionPresenter extends Presenter {
     }
 
     public void startConnection(ProtocolSettings rfbSettings, UiSettings uiSettings, int paramSettingsMask, String configurationName,
-                                Viewer.KeepAliveThread keepAliveThread) throws IllegalStateException {
+                                KeepAliveThread keepAliveThread) throws IllegalStateException {
         this.configurationName = configurationName;
         this.keepAliveThread = keepAliveThread;
         this.rfbSettings = rfbSettings;
@@ -129,6 +129,7 @@ public class ConnectionPresenter extends Presenter {
         networkConnectionWorker.setConnectionParams(connectionParams);
         networkConnectionWorker.setPresenter(this);
         networkConnectionWorker.setHasSshSupport(hasSshSupport);
+        networkConnectionWorker.setKeepAliveThread(keepAliveThread);
         networkConnectionWorker.execute();
     }
 
