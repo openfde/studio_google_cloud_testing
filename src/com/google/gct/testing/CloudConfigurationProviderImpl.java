@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (132937 Fix potential concurrency issue for cloud project id.)
 /*
  * Copyright (C) 2014 The Android Open Source Project
  *
@@ -731,3 +732,5 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
     return AndroidIcons.Portrait;
   }
 }
+=======
+>>>>>>> BRANCH (91a7d2 rename cassette to google-cloud-cassette.)
