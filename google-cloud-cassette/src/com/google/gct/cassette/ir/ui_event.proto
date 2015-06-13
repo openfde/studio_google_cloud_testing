@@ -1,0 +1,22 @@
+syntax = "proto2";
+
+option java_package = "com.google.gct.cassette.ir";
+option optimize_for = CODE_SIZE;
+option java_outer_classname = "IR";
+
+message UIEvent {
+  required string event_type = 1;   // click, window_content_changed, etc.
+  optional string timestamp = 2;    // when this event happened
+  optional string event_source = 3; // the source of this event: Type@hash
+  optional UIEventDetail event_detail = 4; // detailed information about this event
+}
+
+message UIEventDetail {
+  optional string resource_id = 1;
+  optional string text = 2;
+  optional bool is_checked = 3;
+}
+
+message Log {
+  repeated UIEvent event = 1;
+}
