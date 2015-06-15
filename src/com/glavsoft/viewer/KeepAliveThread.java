@@ -19,6 +19,7 @@ import com.glavsoft.viewer.cli.Parser;
 
 import javax.swing.*;
 
+import java.io.File;
 import java.io.IOException;
 
 import static com.google.gct.testing.launcher.CloudAuthenticator.getTest;
@@ -28,14 +29,19 @@ public class KeepAliveThread extends Thread {
   private final String configurationName;
   private final String cloudProjectId;
   private final String cloudDeviceId;
+  private final String deviceAddress;
+  private final File workingDir;
   private volatile boolean hasCrashed = false;
 
 
-  public KeepAliveThread(Parser parser, String configurationName, String cloudProjectId, String cloudDeviceId) {
+  public KeepAliveThread(Parser parser, String configurationName, String cloudProjectId, String cloudDeviceId, String deviceAddress,
+                         File workingDir) {
     this.parser = parser;
     this.configurationName = configurationName;
     this.cloudProjectId = cloudProjectId;
     this.cloudDeviceId = cloudDeviceId;
+    this.deviceAddress = deviceAddress;
+    this.workingDir = workingDir;
   }
 
   @Override
@@ -60,9 +66,11 @@ public class KeepAliveThread extends Thread {
         break;
       }
     }
-    // Delete the cloud device after the viewer is closed.
     try {
+      // Delete the cloud device after the viewer is closed.
       getTest().projects().devices().delete(cloudProjectId, cloudDeviceId).execute();
+      // Disconnect adb from the deleted device (otherwise, it will keep showing the stale cloud device).
+      Runtime.getRuntime().exec("./adb disconnect " + deviceAddress, null, workingDir);
     } catch (Exception exception) {
       exception.printStackTrace();
     }
