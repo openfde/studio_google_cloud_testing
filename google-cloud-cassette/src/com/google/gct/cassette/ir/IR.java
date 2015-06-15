@@ -8,10 +8,10 @@ public final class IR {
   public static void registerAllExtensions(
       com.google.protobuf.ExtensionRegistry registry) {
   }
-  public interface UIEventOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:UIEvent)
-      com.google.protobuf.MessageOrBuilder {
+  public interface UIEventOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
 
+    // required string event_type = 1;
     /**
      * <code>required string event_type = 1;</code>
      *
@@ -38,6 +38,7 @@ public final class IR {
     com.google.protobuf.ByteString
         getEventTypeBytes();
 
+    // optional string timestamp = 2;
     /**
      * <code>optional string timestamp = 2;</code>
      *
@@ -64,11 +65,12 @@ public final class IR {
     com.google.protobuf.ByteString
         getTimestampBytes();
 
+    // optional string event_source = 3;
     /**
      * <code>optional string event_source = 3;</code>
      *
      * <pre>
-     * the source of this event: Type&#64;hash
+     * the source of this event: Type@hash
      * </pre>
      */
     boolean hasEventSource();
@@ -76,7 +78,7 @@ public final class IR {
      * <code>optional string event_source = 3;</code>
      *
      * <pre>
-     * the source of this event: Type&#64;hash
+     * the source of this event: Type@hash
      * </pre>
      */
     java.lang.String getEventSource();
@@ -84,12 +86,13 @@ public final class IR {
      * <code>optional string event_source = 3;</code>
      *
      * <pre>
-     * the source of this event: Type&#64;hash
+     * the source of this event: Type@hash
      * </pre>
      */
     com.google.protobuf.ByteString
         getEventSourceBytes();
 
+    // optional .UIEventDetail event_detail = 4;
     /**
      * <code>optional .UIEventDetail event_detail = 4;</code>
      *
@@ -118,23 +121,29 @@ public final class IR {
   /**
    * Protobuf type {@code UIEvent}
    */
-  public  static final class UIEvent extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:UIEvent)
-      UIEventOrBuilder {
+  public static final class UIEvent extends
+      com.google.protobuf.GeneratedMessage
+      implements UIEventOrBuilder {
     // Use UIEvent.newBuilder() to construct.
-    private UIEvent(com.google.protobuf.GeneratedMessage.Builder builder) {
+    private UIEvent(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
+      this.unknownFields = builder.getUnknownFields();
     }
-    private UIEvent() {
-      eventType_ = "";
-      timestamp_ = "";
-      eventSource_ = "";
+    private UIEvent(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final UIEvent defaultInstance;
+    public static UIEvent getDefaultInstance() {
+      return defaultInstance;
     }
 
+    public UIEvent getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
     @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
+        getUnknownFields() {
       return this.unknownFields;
     }
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -149,9 +158,34 @@ public final class IR {
               com.google.gct.cassette.ir.IR.UIEvent.class, com.google.gct.cassette.ir.IR.UIEvent.Builder.class);
     }
 
+    public static com.google.protobuf.Parser<UIEvent> PARSER =
+        new com.google.protobuf.AbstractParser<UIEvent>() {
+      public UIEvent parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(
+              e.getMessage()).setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UIEvent> getParserForType() {
+      return PARSER;
+    }
+
     private int bitField0_;
+    // required string event_type = 1;
     public static final int EVENT_TYPE_FIELD_NUMBER = 1;
-    private volatile java.lang.Object eventType_;
+    private java.lang.Object eventType_;
     /**
      * <code>required string event_type = 1;</code>
      *
@@ -204,8 +238,9 @@ public final class IR {
       }
     }
 
+    // optional string timestamp = 2;
     public static final int TIMESTAMP_FIELD_NUMBER = 2;
-    private volatile java.lang.Object timestamp_;
+    private java.lang.Object timestamp_;
     /**
      * <code>optional string timestamp = 2;</code>
      *
@@ -258,13 +293,14 @@ public final class IR {
       }
     }
 
+    // optional string event_source = 3;
     public static final int EVENT_SOURCE_FIELD_NUMBER = 3;
-    private volatile java.lang.Object eventSource_;
+    private java.lang.Object eventSource_;
     /**
      * <code>optional string event_source = 3;</code>
      *
      * <pre>
-     * the source of this event: Type&#64;hash
+     * the source of this event: Type@hash
      * </pre>
      */
     public boolean hasEventSource() {
@@ -274,7 +310,7 @@ public final class IR {
      * <code>optional string event_source = 3;</code>
      *
      * <pre>
-     * the source of this event: Type&#64;hash
+     * the source of this event: Type@hash
      * </pre>
      */
     public java.lang.String getEventSource() {
@@ -295,7 +331,7 @@ public final class IR {
      * <code>optional string event_source = 3;</code>
      *
      * <pre>
-     * the source of this event: Type&#64;hash
+     * the source of this event: Type@hash
      * </pre>
      */
     public com.google.protobuf.ByteString
@@ -312,6 +348,7 @@ public final class IR {
       }
     }
 
+    // optional .UIEventDetail event_detail = 4;
     public static final int EVENT_DETAIL_FIELD_NUMBER = 4;
     private com.google.gct.cassette.ir.IR.UIEventDetail eventDetail_;
     /**
@@ -332,7 +369,7 @@ public final class IR {
      * </pre>
      */
     public com.google.gct.cassette.ir.IR.UIEventDetail getEventDetail() {
-      return eventDetail_ == null ? com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance() : eventDetail_;
+      return eventDetail_;
     }
     /**
      * <code>optional .UIEventDetail event_detail = 4;</code>
@@ -342,9 +379,15 @@ public final class IR {
      * </pre>
      */
     public com.google.gct.cassette.ir.IR.UIEventDetailOrBuilder getEventDetailOrBuilder() {
-      return eventDetail_ == null ? com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance() : eventDetail_;
+      return eventDetail_;
     }
 
+    private void initFields() {
+      eventType_ = "";
+      timestamp_ = "";
+      eventSource_ = "";
+      eventDetail_ = com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance();
+    }
     public static com.google.gct.cassette.ir.IR.UIEvent parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -398,17 +441,12 @@ public final class IR {
       return PARSER.parseFrom(input, extensionRegistry);
     }
 
+    public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder() {
-      return DEFAULT_INSTANCE.toBuilder();
-    }
     public static Builder newBuilder(com.google.gct.cassette.ir.IR.UIEvent prototype) {
-      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      return newBuilder().mergeFrom(prototype);
     }
-    public Builder toBuilder() {
-      return this == DEFAULT_INSTANCE
-          ? new Builder() : new Builder().mergeFrom(this);
-    }
+    public Builder toBuilder() { return newBuilder(this); }
 
     @java.lang.Override
     protected Builder newBuilderForType(
@@ -420,9 +458,8 @@ public final class IR {
      * Protobuf type {@code UIEvent}
      */
     public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:UIEvent)
-        com.google.gct.cassette.ir.IR.UIEventOrBuilder {
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.google.gct.cassette.ir.IR.UIEventOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return com.google.gct.cassette.ir.IR.internal_static_UIEvent_descriptor;
@@ -450,6 +487,10 @@ public final class IR {
           getEventDetailFieldBuilder();
         }
       }
+      private static Builder create() {
+        return new Builder();
+      }
+
       public Builder clear() {
         super.clear();
         eventType_ = "";
@@ -459,12 +500,16 @@ public final class IR {
         eventSource_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
         if (eventDetailBuilder_ == null) {
-          eventDetail_ = null;
+          eventDetail_ = com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance();
         } else {
           eventDetailBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000008);
         return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
       }
 
       public com.google.protobuf.Descriptors.Descriptor
@@ -515,6 +560,7 @@ public final class IR {
 
       private int bitField0_;
 
+      // required string event_type = 1;
       private java.lang.Object eventType_ = "";
       /**
        * <code>required string event_type = 1;</code>
@@ -536,12 +582,9 @@ public final class IR {
       public java.lang.String getEventType() {
         java.lang.Object ref = eventType_;
         if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            eventType_ = s;
-          }
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          eventType_ = s;
           return s;
         } else {
           return (java.lang.String) ref;
@@ -615,6 +658,7 @@ public final class IR {
         return this;
       }
 
+      // optional string timestamp = 2;
       private java.lang.Object timestamp_ = "";
       /**
        * <code>optional string timestamp = 2;</code>
@@ -636,12 +680,9 @@ public final class IR {
       public java.lang.String getTimestamp() {
         java.lang.Object ref = timestamp_;
         if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            timestamp_ = s;
-          }
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          timestamp_ = s;
           return s;
         } else {
           return (java.lang.String) ref;
@@ -715,12 +756,13 @@ public final class IR {
         return this;
       }
 
+      // optional string event_source = 3;
       private java.lang.Object eventSource_ = "";
       /**
        * <code>optional string event_source = 3;</code>
        *
        * <pre>
-       * the source of this event: Type&#64;hash
+       * the source of this event: Type@hash
        * </pre>
        */
       public boolean hasEventSource() {
@@ -730,18 +772,15 @@ public final class IR {
        * <code>optional string event_source = 3;</code>
        *
        * <pre>
-       * the source of this event: Type&#64;hash
+       * the source of this event: Type@hash
        * </pre>
        */
       public java.lang.String getEventSource() {
         java.lang.Object ref = eventSource_;
         if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            eventSource_ = s;
-          }
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          eventSource_ = s;
           return s;
         } else {
           return (java.lang.String) ref;
@@ -751,7 +790,7 @@ public final class IR {
        * <code>optional string event_source = 3;</code>
        *
        * <pre>
-       * the source of this event: Type&#64;hash
+       * the source of this event: Type@hash
        * </pre>
        */
       public com.google.protobuf.ByteString
@@ -771,7 +810,7 @@ public final class IR {
        * <code>optional string event_source = 3;</code>
        *
        * <pre>
-       * the source of this event: Type&#64;hash
+       * the source of this event: Type@hash
        * </pre>
        */
       public Builder setEventSource(
@@ -788,7 +827,7 @@ public final class IR {
        * <code>optional string event_source = 3;</code>
        *
        * <pre>
-       * the source of this event: Type&#64;hash
+       * the source of this event: Type@hash
        * </pre>
        */
       public Builder clearEventSource() {
@@ -801,7 +840,7 @@ public final class IR {
        * <code>optional string event_source = 3;</code>
        *
        * <pre>
-       * the source of this event: Type&#64;hash
+       * the source of this event: Type@hash
        * </pre>
        */
       public Builder setEventSourceBytes(
@@ -815,7 +854,8 @@ public final class IR {
         return this;
       }
 
-      private com.google.gct.cassette.ir.IR.UIEventDetail eventDetail_ = null;
+      // optional .UIEventDetail event_detail = 4;
+      private com.google.gct.cassette.ir.IR.UIEventDetail eventDetail_ = com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance();
       private com.google.protobuf.SingleFieldBuilder<
           com.google.gct.cassette.ir.IR.UIEventDetail, com.google.gct.cassette.ir.IR.UIEventDetail.Builder, com.google.gct.cassette.ir.IR.UIEventDetailOrBuilder> eventDetailBuilder_;
       /**
@@ -837,7 +877,7 @@ public final class IR {
        */
       public com.google.gct.cassette.ir.IR.UIEventDetail getEventDetail() {
         if (eventDetailBuilder_ == null) {
-          return eventDetail_ == null ? com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance() : eventDetail_;
+          return eventDetail_;
         } else {
           return eventDetailBuilder_.getMessage();
         }
@@ -890,7 +930,6 @@ public final class IR {
       public Builder mergeEventDetail(com.google.gct.cassette.ir.IR.UIEventDetail value) {
         if (eventDetailBuilder_ == null) {
           if (((bitField0_ & 0x00000008) == 0x00000008) &&
-              eventDetail_ != null &&
               eventDetail_ != com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance()) {
             eventDetail_ =
               com.google.gct.cassette.ir.IR.UIEventDetail.newBuilder(eventDetail_).mergeFrom(value).buildPartial();
@@ -913,7 +952,7 @@ public final class IR {
        */
       public Builder clearEventDetail() {
         if (eventDetailBuilder_ == null) {
-          eventDetail_ = null;
+          eventDetail_ = com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance();
           onChanged();
         } else {
           eventDetailBuilder_.clear();
@@ -944,8 +983,7 @@ public final class IR {
         if (eventDetailBuilder_ != null) {
           return eventDetailBuilder_.getMessageOrBuilder();
         } else {
-          return eventDetail_ == null ?
-              com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance() : eventDetail_;
+          return eventDetail_;
         }
       }
       /**
@@ -961,7 +999,7 @@ public final class IR {
         if (eventDetailBuilder_ == null) {
           eventDetailBuilder_ = new com.google.protobuf.SingleFieldBuilder<
               com.google.gct.cassette.ir.IR.UIEventDetail, com.google.gct.cassette.ir.IR.UIEventDetail.Builder, com.google.gct.cassette.ir.IR.UIEventDetailOrBuilder>(
-                  getEventDetail(),
+                  eventDetail_,
                   getParentForChildren(),
                   isClean());
           eventDetail_ = null;
@@ -972,51 +1010,18 @@ public final class IR {
       // @@protoc_insertion_point(builder_scope:UIEvent)
     }
 
-    // @@protoc_insertion_point(class_scope:UIEvent)
-    private static final com.google.gct.cassette.ir.IR.UIEvent DEFAULT_INSTANCE;
     static {
-      DEFAULT_INSTANCE = new com.google.gct.cassette.ir.IR.UIEvent();
+      defaultInstance = new UIEvent(true);
+      defaultInstance.initFields();
     }
 
-    public static com.google.gct.cassette.ir.IR.UIEvent getDefaultInstance() {
-      return DEFAULT_INSTANCE;
-    }
-
-    public static final com.google.protobuf.Parser<UIEvent> PARSER =
-        new com.google.protobuf.AbstractParser<UIEvent>() {
-      public UIEvent parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(
-              e.getMessage()).setUnfinishedMessage(
-                  builder.buildPartial());
-        }
-        return builder.buildPartial();
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<UIEvent> getParserForType() {
-      return PARSER;
-    }
-
-    public com.google.gct.cassette.ir.IR.UIEvent getDefaultInstanceForType() {
-      return DEFAULT_INSTANCE;
-    }
-
+    // @@protoc_insertion_point(class_scope:UIEvent)
   }
 
-  public interface UIEventDetailOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:UIEventDetail)
-      com.google.protobuf.MessageOrBuilder {
+  public interface UIEventDetailOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
 
+    // optional string resource_id = 1;
     /**
      * <code>optional string resource_id = 1;</code>
      */
@@ -1031,6 +1036,7 @@ public final class IR {
     com.google.protobuf.ByteString
         getResourceIdBytes();
 
+    // optional string text = 2;
     /**
      * <code>optional string text = 2;</code>
      */
@@ -1045,6 +1051,7 @@ public final class IR {
     com.google.protobuf.ByteString
         getTextBytes();
 
+    // optional bool is_checked = 3;
     /**
      * <code>optional bool is_checked = 3;</code>
      */
@@ -1057,23 +1064,29 @@ public final class IR {
   /**
    * Protobuf type {@code UIEventDetail}
    */
-  public  static final class UIEventDetail extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:UIEventDetail)
-      UIEventDetailOrBuilder {
+  public static final class UIEventDetail extends
+      com.google.protobuf.GeneratedMessage
+      implements UIEventDetailOrBuilder {
     // Use UIEventDetail.newBuilder() to construct.
-    private UIEventDetail(com.google.protobuf.GeneratedMessage.Builder builder) {
+    private UIEventDetail(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
+      this.unknownFields = builder.getUnknownFields();
     }
-    private UIEventDetail() {
-      resourceId_ = "";
-      text_ = "";
-      isChecked_ = false;
+    private UIEventDetail(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final UIEventDetail defaultInstance;
+    public static UIEventDetail getDefaultInstance() {
+      return defaultInstance;
     }
 
+    public UIEventDetail getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
     @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
+        getUnknownFields() {
       return this.unknownFields;
     }
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -1088,9 +1101,34 @@ public final class IR {
               com.google.gct.cassette.ir.IR.UIEventDetail.class, com.google.gct.cassette.ir.IR.UIEventDetail.Builder.class);
     }
 
+    public static com.google.protobuf.Parser<UIEventDetail> PARSER =
+        new com.google.protobuf.AbstractParser<UIEventDetail>() {
+      public UIEventDetail parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(
+              e.getMessage()).setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UIEventDetail> getParserForType() {
+      return PARSER;
+    }
+
     private int bitField0_;
+    // optional string resource_id = 1;
     public static final int RESOURCE_ID_FIELD_NUMBER = 1;
-    private volatile java.lang.Object resourceId_;
+    private java.lang.Object resourceId_;
     /**
      * <code>optional string resource_id = 1;</code>
      */
@@ -1131,8 +1169,9 @@ public final class IR {
       }
     }
 
+    // optional string text = 2;
     public static final int TEXT_FIELD_NUMBER = 2;
-    private volatile java.lang.Object text_;
+    private java.lang.Object text_;
     /**
      * <code>optional string text = 2;</code>
      */
@@ -1173,6 +1212,7 @@ public final class IR {
       }
     }
 
+    // optional bool is_checked = 3;
     public static final int IS_CHECKED_FIELD_NUMBER = 3;
     private boolean isChecked_;
     /**
@@ -1188,6 +1228,11 @@ public final class IR {
       return isChecked_;
     }
 
+    private void initFields() {
+      resourceId_ = "";
+      text_ = "";
+      isChecked_ = false;
+    }
     public static com.google.gct.cassette.ir.IR.UIEventDetail parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -1241,17 +1286,12 @@ public final class IR {
       return PARSER.parseFrom(input, extensionRegistry);
     }
 
+    public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder() {
-      return DEFAULT_INSTANCE.toBuilder();
-    }
     public static Builder newBuilder(com.google.gct.cassette.ir.IR.UIEventDetail prototype) {
-      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      return newBuilder().mergeFrom(prototype);
     }
-    public Builder toBuilder() {
-      return this == DEFAULT_INSTANCE
-          ? new Builder() : new Builder().mergeFrom(this);
-    }
+    public Builder toBuilder() { return newBuilder(this); }
 
     @java.lang.Override
     protected Builder newBuilderForType(
@@ -1263,9 +1303,8 @@ public final class IR {
      * Protobuf type {@code UIEventDetail}
      */
     public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:UIEventDetail)
-        com.google.gct.cassette.ir.IR.UIEventDetailOrBuilder {
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.google.gct.cassette.ir.IR.UIEventDetailOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return com.google.gct.cassette.ir.IR.internal_static_UIEventDetail_descriptor;
@@ -1292,6 +1331,10 @@ public final class IR {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
         }
       }
+      private static Builder create() {
+        return new Builder();
+      }
+
       public Builder clear() {
         super.clear();
         resourceId_ = "";
@@ -1301,6 +1344,10 @@ public final class IR {
         isChecked_ = false;
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
       }
 
       public com.google.protobuf.Descriptors.Descriptor
@@ -1343,6 +1390,7 @@ public final class IR {
 
       private int bitField0_;
 
+      // optional string resource_id = 1;
       private java.lang.Object resourceId_ = "";
       /**
        * <code>optional string resource_id = 1;</code>
@@ -1356,12 +1404,9 @@ public final class IR {
       public java.lang.String getResourceId() {
         java.lang.Object ref = resourceId_;
         if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            resourceId_ = s;
-          }
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          resourceId_ = s;
           return s;
         } else {
           return (java.lang.String) ref;
@@ -1419,6 +1464,7 @@ public final class IR {
         return this;
       }
 
+      // optional string text = 2;
       private java.lang.Object text_ = "";
       /**
        * <code>optional string text = 2;</code>
@@ -1432,12 +1478,9 @@ public final class IR {
       public java.lang.String getText() {
         java.lang.Object ref = text_;
         if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            text_ = s;
-          }
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          text_ = s;
           return s;
         } else {
           return (java.lang.String) ref;
@@ -1495,6 +1538,7 @@ public final class IR {
         return this;
       }
 
+      // optional bool is_checked = 3;
       private boolean isChecked_ ;
       /**
        * <code>optional bool is_checked = 3;</code>
@@ -1530,51 +1574,18 @@ public final class IR {
       // @@protoc_insertion_point(builder_scope:UIEventDetail)
     }
 
-    // @@protoc_insertion_point(class_scope:UIEventDetail)
-    private static final com.google.gct.cassette.ir.IR.UIEventDetail DEFAULT_INSTANCE;
     static {
-      DEFAULT_INSTANCE = new com.google.gct.cassette.ir.IR.UIEventDetail();
+      defaultInstance = new UIEventDetail(true);
+      defaultInstance.initFields();
     }
 
-    public static com.google.gct.cassette.ir.IR.UIEventDetail getDefaultInstance() {
-      return DEFAULT_INSTANCE;
-    }
-
-    public static final com.google.protobuf.Parser<UIEventDetail> PARSER =
-        new com.google.protobuf.AbstractParser<UIEventDetail>() {
-      public UIEventDetail parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(
-              e.getMessage()).setUnfinishedMessage(
-                  builder.buildPartial());
-        }
-        return builder.buildPartial();
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<UIEventDetail> getParserForType() {
-      return PARSER;
-    }
-
-    public com.google.gct.cassette.ir.IR.UIEventDetail getDefaultInstanceForType() {
-      return DEFAULT_INSTANCE;
-    }
-
+    // @@protoc_insertion_point(class_scope:UIEventDetail)
   }
 
-  public interface LogOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:Log)
-      com.google.protobuf.MessageOrBuilder {
+  public interface LogOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
 
+    // repeated .UIEvent event = 1;
     /**
      * <code>repeated .UIEvent event = 1;</code>
      */
@@ -1602,21 +1613,29 @@ public final class IR {
   /**
    * Protobuf type {@code Log}
    */
-  public  static final class Log extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:Log)
-      LogOrBuilder {
+  public static final class Log extends
+      com.google.protobuf.GeneratedMessage
+      implements LogOrBuilder {
     // Use Log.newBuilder() to construct.
-    private Log(com.google.protobuf.GeneratedMessage.Builder builder) {
+    private Log(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
+      this.unknownFields = builder.getUnknownFields();
     }
-    private Log() {
-      event_ = java.util.Collections.emptyList();
+    private Log(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final Log defaultInstance;
+    public static Log getDefaultInstance() {
+      return defaultInstance;
     }
 
+    public Log getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
     @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
+        getUnknownFields() {
       return this.unknownFields;
     }
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -1631,6 +1650,31 @@ public final class IR {
               com.google.gct.cassette.ir.IR.Log.class, com.google.gct.cassette.ir.IR.Log.Builder.class);
     }
 
+    public static com.google.protobuf.Parser<Log> PARSER =
+        new com.google.protobuf.AbstractParser<Log>() {
+      public Log parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(
+              e.getMessage()).setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<Log> getParserForType() {
+      return PARSER;
+    }
+
+    // repeated .UIEvent event = 1;
     public static final int EVENT_FIELD_NUMBER = 1;
     private java.util.List<com.google.gct.cassette.ir.IR.UIEvent> event_;
     /**
@@ -1666,6 +1710,9 @@ public final class IR {
       return event_.get(index);
     }
 
+    private void initFields() {
+      event_ = java.util.Collections.emptyList();
+    }
     public static com.google.gct.cassette.ir.IR.Log parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -1719,17 +1766,12 @@ public final class IR {
       return PARSER.parseFrom(input, extensionRegistry);
     }
 
+    public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder() {
-      return DEFAULT_INSTANCE.toBuilder();
-    }
     public static Builder newBuilder(com.google.gct.cassette.ir.IR.Log prototype) {
-      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      return newBuilder().mergeFrom(prototype);
     }
-    public Builder toBuilder() {
-      return this == DEFAULT_INSTANCE
-          ? new Builder() : new Builder().mergeFrom(this);
-    }
+    public Builder toBuilder() { return newBuilder(this); }
 
     @java.lang.Override
     protected Builder newBuilderForType(
@@ -1741,9 +1783,8 @@ public final class IR {
      * Protobuf type {@code Log}
      */
     public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:Log)
-        com.google.gct.cassette.ir.IR.LogOrBuilder {
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.google.gct.cassette.ir.IR.LogOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return com.google.gct.cassette.ir.IR.internal_static_Log_descriptor;
@@ -1771,6 +1812,10 @@ public final class IR {
           getEventFieldBuilder();
         }
       }
+      private static Builder create() {
+        return new Builder();
+      }
+
       public Builder clear() {
         super.clear();
         if (eventBuilder_ == null) {
@@ -1780,6 +1825,10 @@ public final class IR {
           eventBuilder_.clear();
         }
         return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
       }
 
       public com.google.protobuf.Descriptors.Descriptor
@@ -1817,6 +1866,7 @@ public final class IR {
 
       private int bitField0_;
 
+      // repeated .UIEvent event = 1;
       private java.util.List<com.google.gct.cassette.ir.IR.UIEvent> event_ =
         java.util.Collections.emptyList();
       private void ensureEventIsMutable() {
@@ -1958,8 +2008,7 @@ public final class IR {
           java.lang.Iterable<? extends com.google.gct.cassette.ir.IR.UIEvent> values) {
         if (eventBuilder_ == null) {
           ensureEventIsMutable();
-          com.google.protobuf.AbstractMessageLite.Builder.addAll(
-              values, event_);
+          super.addAll(values, event_);
           onChanged();
         } else {
           eventBuilder_.addAllMessages(values);
@@ -2060,45 +2109,12 @@ public final class IR {
       // @@protoc_insertion_point(builder_scope:Log)
     }
 
-    // @@protoc_insertion_point(class_scope:Log)
-    private static final com.google.gct.cassette.ir.IR.Log DEFAULT_INSTANCE;
     static {
-      DEFAULT_INSTANCE = new com.google.gct.cassette.ir.IR.Log();
+      defaultInstance = new Log(true);
+      defaultInstance.initFields();
     }
 
-    public static com.google.gct.cassette.ir.IR.Log getDefaultInstance() {
-      return DEFAULT_INSTANCE;
-    }
-
-    public static final com.google.protobuf.Parser<Log> PARSER =
-        new com.google.protobuf.AbstractParser<Log>() {
-      public Log parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(
-              e.getMessage()).setUnfinishedMessage(
-                  builder.buildPartial());
-        }
-        return builder.buildPartial();
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<Log> getParserForType() {
-      return PARSER;
-    }
-
-    public com.google.gct.cassette.ir.IR.Log getDefaultInstanceForType() {
-      return DEFAULT_INSTANCE;
-    }
-
+    // @@protoc_insertion_point(class_scope:Log)
   }
 
   private static com.google.protobuf.Descriptors.Descriptor
@@ -2135,35 +2151,35 @@ public final class IR {
       "cassette.irB\002IRH\002"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
-        new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
-          public com.google.protobuf.ExtensionRegistry assignDescriptors(
-              com.google.protobuf.Descriptors.FileDescriptor root) {
-            descriptor = root;
-            return null;
-          }
-        };
+      new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
+        public com.google.protobuf.ExtensionRegistry assignDescriptors(
+            com.google.protobuf.Descriptors.FileDescriptor root) {
+          descriptor = root;
+          internal_static_UIEvent_descriptor =
+            getDescriptor().getMessageTypes().get(0);
+          internal_static_UIEvent_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_UIEvent_descriptor,
+              new java.lang.String[] { "EventType", "Timestamp", "EventSource", "EventDetail", });
+          internal_static_UIEventDetail_descriptor =
+            getDescriptor().getMessageTypes().get(1);
+          internal_static_UIEventDetail_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_UIEventDetail_descriptor,
+              new java.lang.String[] { "ResourceId", "Text", "IsChecked", });
+          internal_static_Log_descriptor =
+            getDescriptor().getMessageTypes().get(2);
+          internal_static_Log_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_Log_descriptor,
+              new java.lang.String[] { "Event", });
+          return null;
+        }
+      };
     com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
         }, assigner);
-    internal_static_UIEvent_descriptor =
-      getDescriptor().getMessageTypes().get(0);
-    internal_static_UIEvent_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_UIEvent_descriptor,
-        new java.lang.String[] { "EventType", "Timestamp", "EventSource", "EventDetail", });
-    internal_static_UIEventDetail_descriptor =
-      getDescriptor().getMessageTypes().get(1);
-    internal_static_UIEventDetail_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_UIEventDetail_descriptor,
-        new java.lang.String[] { "ResourceId", "Text", "IsChecked", });
-    internal_static_Log_descriptor =
-      getDescriptor().getMessageTypes().get(2);
-    internal_static_Log_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_Log_descriptor,
-        new java.lang.String[] { "Event", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)
