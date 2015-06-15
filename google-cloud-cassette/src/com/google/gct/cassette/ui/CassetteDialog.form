@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="com.google.gct.cassette.ui.CassetteDialog">
+  <grid id="27dc6" binding="myCassettePanel" layout-manager="GridLayoutManager" row-count="1" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+    <margin top="0" left="0" bottom="0" right="0"/>
+    <constraints>
+      <xy x="20" y="20" width="500" height="200"/>
+    </constraints>
+    <properties>
+      <minimumSize width="250" height="200"/>
+      <preferredSize width="250" height="200"/>
+    </properties>
+    <border type="none"/>
+    <children>
+      <scrollpane id="7db63" class="com.intellij.ui.components.JBScrollPane">
+        <constraints>
+          <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <component id="dc793" class="com.intellij.ui.components.JBList">
+            <constraints/>
+            <properties>
+              <model>
+                <item value="Click on Button (R.id.a)"/>
+                <item value="Click on Button (R.id.b)"/>
+                <item value="Enter text (c) into textView (R.id.d)"/>
+                <item value="Click on Button (R.id.a)"/>
+                <item value="Click on Button (R.id.b)"/>
+                <item value="Click on Button (R.id.a)"/>
+                <item value="Click on Button (R.id.b)"/>
+                <item value="Click on Button (R.id.a)"/>
+                <item value="Click on Button (R.id.b)"/>
+                <item value="Click on Button (R.id.a)"/>
+                <item value="Click on Button (R.id.b)"/>
+              </model>
+              <toolTipText value=""/>
+              <visibleRowCount value="8"/>
+            </properties>
+          </component>
+        </children>
+      </scrollpane>
+    </children>
+  </grid>
+</form>
