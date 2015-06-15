@@ -35,6 +35,7 @@ import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.jar.Attributes;
@@ -138,7 +139,8 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     return blankViewer;
   }
 
-  public static void showViewer(String[] args, String configurationName, String cloudProjectId, String cloudDeviceId) {
+  public static void showViewer(String[] args, String configurationName, String cloudProjectId, String cloudDeviceId, String deviceAddress,
+                                File workingDir) {
     Parser parser = new Parser();
     ParametersHandler.completeParserOptions(parser);
     parser.parse(args);
@@ -148,7 +150,8 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
       System.exit(0);
     }
 
-    KeepAliveThread keepAliveThread = new KeepAliveThread(parser, configurationName, cloudProjectId, cloudDeviceId);
+    KeepAliveThread keepAliveThread =
+      new KeepAliveThread(parser, configurationName, cloudProjectId, cloudDeviceId, deviceAddress, workingDir);
     keepAliveThread.start();
   }
 
