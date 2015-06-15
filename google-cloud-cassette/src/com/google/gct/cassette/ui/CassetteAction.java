@@ -15,11 +15,9 @@
  */
 package com.google.gct.cassette.ui;
 
-import com.intellij.openapi.actionSystem.ActionToolbar;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.Presentation;
+import com.intellij.openapi.actionSystem.*;
 import com.intellij.openapi.actionSystem.ex.CustomComponentAction;
+import com.intellij.openapi.project.Project;
 
 import javax.swing.*;
 
@@ -31,7 +29,9 @@ public class CassetteAction extends AnAction implements CustomComponentAction {
 
   @Override
   public void actionPerformed(AnActionEvent e) {
-    //System.out.print("OK");
+    Project project = e.getData(PlatformDataKeys.PROJECT);
+    CassetteDialog cassetteDialog = new CassetteDialog(project);
+    cassetteDialog.show();
   }
 
   @Override
