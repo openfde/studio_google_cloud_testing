@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">CassetteLogging</string>
+    <string name="accessibility_service_label">CASSETTE UI Logging</string>
+</resources>
