@@ -39,6 +39,10 @@ public class DexEditor {
     this.appDir = appDir;
   }
 
+  /**
+   * merge classes.dex of the app under test with service.dex of the logging service
+   * @throws RewriterException
+   */
   protected void mergeServiceDex() throws RewriterException {
     try {
       Dex dex_org = new Dex(appDir.getFileInput(CDEX));
