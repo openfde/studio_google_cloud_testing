@@ -54,7 +54,7 @@ public class ApkEditor {
    * rewrite the given apk under test
    * @throws RewriterException
    */
-  public void rewrite() throws RewriterException {
+  public File rewrite() throws RewriterException {
     if (apkName == null) {
       throw new RewriterException("input apk is not set");
     }
@@ -76,7 +76,9 @@ public class ApkEditor {
     File finalApk = new File(apkName + SUFFIX_final + ".apk");
     if (!alignedApk.renameTo(finalApk)) {
       System.err.println("fail to rename " + alignedApk.toString());
+      return alignedApk;
     }
+    return finalApk;
   }
 
   /**
