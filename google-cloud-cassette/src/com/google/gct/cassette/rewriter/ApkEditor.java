@@ -83,36 +83,33 @@ public class ApkEditor {
 
   /**
    * unpack the apk under test
+   * @throws RewriterException
    */
-  private void unpack() {
+  private void unpack() throws RewriterException {
     ApkDecoder decoder = new ApkDecoder();
     File apkFile = new File(apkName);
     outDir = new File(apkName+".out");
 
+    RewriterException re = null;
     try {
       decoder.setApkFile(apkFile);
       decoder.setOutDir(outDir);
       decoder.setDecodeSources((short) 0); // raw classes.dex
-    } catch (AndrolibException ae) {
-      System.err.println(ae.toString());
-    }
 
-    try {
       decoder.decode();
-    } catch (Exception e) {
-      System.err.println(e.toString());
-    }
 
-    try {
       appDir = new FileDirectory(outDir);
+    } catch (AndrolibException ae) {
+      re = new RewriterException(ae.toString());
     } catch (DirectoryException de) {
-      System.err.println(de.toString());
-      appDir = null;
+      re = new RewriterException(de.toString());
+    } catch (IOException ie) {
+      re = new RewriterException(ie.toString());
     }
 
-    if (appDir == null) {
-      System.err.println("fail to unpack");
-      System.exit(1);
+    if (re != null) {
+      appDir = null;
+      throw re;
     }
   }
 
