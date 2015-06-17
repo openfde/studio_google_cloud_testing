@@ -55,7 +55,7 @@ public class LoggingService extends AccessibilityService {
     int typ = event.getEventType();
     long t = event.getEventTime();
     IR.UIEvent.Builder eBuilder = IR.UIEvent.newBuilder()
-        .setTimestamp(Long.toString(t))
+        .setTimestamp(t)
         .setEventType(AccessibilityEvent.eventTypeToString(typ));
 
     AccessibilityNodeInfo source = event.getSource();

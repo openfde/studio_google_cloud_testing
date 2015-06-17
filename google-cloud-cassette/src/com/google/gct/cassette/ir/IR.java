@@ -38,32 +38,23 @@ public final class IR {
     com.google.protobuf.ByteString
         getEventTypeBytes();
 
-    // optional string timestamp = 2;
+    // optional int64 timestamp = 2;
     /**
-     * <code>optional string timestamp = 2;</code>
+     * <code>optional int64 timestamp = 2;</code>
      *
      * <pre>
-     * when this event happened
+     * when this event happened (in milliseconds)
      * </pre>
      */
     boolean hasTimestamp();
     /**
-     * <code>optional string timestamp = 2;</code>
+     * <code>optional int64 timestamp = 2;</code>
      *
      * <pre>
-     * when this event happened
+     * when this event happened (in milliseconds)
      * </pre>
      */
-    java.lang.String getTimestamp();
-    /**
-     * <code>optional string timestamp = 2;</code>
-     *
-     * <pre>
-     * when this event happened
-     * </pre>
-     */
-    com.google.protobuf.ByteString
-        getTimestampBytes();
+    long getTimestamp();
 
     // optional string event_source = 3;
     /**
@@ -238,59 +229,28 @@ public final class IR {
       }
     }
 
-    // optional string timestamp = 2;
+    // optional int64 timestamp = 2;
     public static final int TIMESTAMP_FIELD_NUMBER = 2;
-    private java.lang.Object timestamp_;
+    private long timestamp_;
     /**
-     * <code>optional string timestamp = 2;</code>
+     * <code>optional int64 timestamp = 2;</code>
      *
      * <pre>
-     * when this event happened
+     * when this event happened (in milliseconds)
      * </pre>
      */
     public boolean hasTimestamp() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>optional string timestamp = 2;</code>
+     * <code>optional int64 timestamp = 2;</code>
      *
      * <pre>
-     * when this event happened
+     * when this event happened (in milliseconds)
      * </pre>
      */
-    public java.lang.String getTimestamp() {
-      java.lang.Object ref = timestamp_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          timestamp_ = s;
-        }
-        return s;
-      }
-    }
-    /**
-     * <code>optional string timestamp = 2;</code>
-     *
-     * <pre>
-     * when this event happened
-     * </pre>
-     */
-    public com.google.protobuf.ByteString
-        getTimestampBytes() {
-      java.lang.Object ref = timestamp_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        timestamp_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
+    public long getTimestamp() {
+      return timestamp_;
     }
 
     // optional string event_source = 3;
@@ -384,7 +344,7 @@ public final class IR {
 
     private void initFields() {
       eventType_ = "";
-      timestamp_ = "";
+      timestamp_ = 0L;
       eventSource_ = "";
       eventDetail_ = com.google.gct.cassette.ir.IR.UIEventDetail.getDefaultInstance();
     }
@@ -495,7 +455,7 @@ public final class IR {
         super.clear();
         eventType_ = "";
         bitField0_ = (bitField0_ & ~0x00000001);
-        timestamp_ = "";
+        timestamp_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
         eventSource_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
@@ -658,100 +618,51 @@ public final class IR {
         return this;
       }
 
-      // optional string timestamp = 2;
-      private java.lang.Object timestamp_ = "";
+      // optional int64 timestamp = 2;
+      private long timestamp_ ;
       /**
-       * <code>optional string timestamp = 2;</code>
+       * <code>optional int64 timestamp = 2;</code>
        *
        * <pre>
-       * when this event happened
+       * when this event happened (in milliseconds)
        * </pre>
        */
       public boolean hasTimestamp() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>optional string timestamp = 2;</code>
+       * <code>optional int64 timestamp = 2;</code>
        *
        * <pre>
-       * when this event happened
+       * when this event happened (in milliseconds)
        * </pre>
        */
-      public java.lang.String getTimestamp() {
-        java.lang.Object ref = timestamp_;
-        if (!(ref instanceof java.lang.String)) {
-          java.lang.String s = ((com.google.protobuf.ByteString) ref)
-              .toStringUtf8();
-          timestamp_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
+      public long getTimestamp() {
+        return timestamp_;
       }
       /**
-       * <code>optional string timestamp = 2;</code>
+       * <code>optional int64 timestamp = 2;</code>
        *
        * <pre>
-       * when this event happened
+       * when this event happened (in milliseconds)
        * </pre>
        */
-      public com.google.protobuf.ByteString
-          getTimestampBytes() {
-        java.lang.Object ref = timestamp_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          timestamp_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>optional string timestamp = 2;</code>
-       *
-       * <pre>
-       * when this event happened
-       * </pre>
-       */
-      public Builder setTimestamp(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000002;
+      public Builder setTimestamp(long value) {
+        bitField0_ |= 0x00000002;
         timestamp_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string timestamp = 2;</code>
+       * <code>optional int64 timestamp = 2;</code>
        *
        * <pre>
-       * when this event happened
+       * when this event happened (in milliseconds)
        * </pre>
        */
       public Builder clearTimestamp() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        timestamp_ = getDefaultInstance().getTimestamp();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional string timestamp = 2;</code>
-       *
-       * <pre>
-       * when this event happened
-       * </pre>
-       */
-      public Builder setTimestampBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000002;
-        timestamp_ = value;
+        timestamp_ = 0L;
         onChanged();
         return this;
       }
@@ -2143,7 +2054,7 @@ public final class IR {
     java.lang.String[] descriptorData = {
       "\n-src/com/google/gct/cassette/ir/ui_even" +
       "t.proto\"l\n\007UIEvent\022\022\n\nevent_type\030\001 \002(\t\022\021" +
-      "\n\ttimestamp\030\002 \001(\t\022\024\n\014event_source\030\003 \001(\t\022" +
+      "\n\ttimestamp\030\002 \001(\003\022\024\n\014event_source\030\003 \001(\t\022" +
       "$\n\014event_detail\030\004 \001(\0132\016.UIEventDetail\"F\n" +
       "\rUIEventDetail\022\023\n\013resource_id\030\001 \001(\t\022\014\n\004t" +
       "ext\030\002 \001(\t\022\022\n\nis_checked\030\003 \001(\010\"\036\n\003Log\022\027\n\005" +

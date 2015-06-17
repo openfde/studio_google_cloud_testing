@@ -6,15 +6,16 @@ option java_outer_classname = "IR";
 
 message UIEvent {
   required string event_type = 1;   // click, window_content_changed, etc.
-  optional string timestamp = 2;    // when this event happened
+  optional int64 timestamp = 2;     // when this event happened (in milliseconds)
   optional string event_source = 3; // the source of this event: Type@hash
   optional UIEventDetail event_detail = 4; // detailed information about this event
 }
 
 message UIEventDetail {
-  optional string resource_id = 1;
-  optional string text = 2;
-  optional bool is_checked = 3;
+  optional string resource_id = 1; // resource name of the source view's id
+  optional string text = 2;        // text of the source node, e.g., button label
+  optional bool is_checked = 3;    // whether the source is checked
+  // TBD
 }
 
 message Log {
