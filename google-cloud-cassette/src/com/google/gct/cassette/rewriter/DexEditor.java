@@ -20,6 +20,7 @@ import brut.directory.DirectoryException;
 import com.android.dex.Dex;
 import com.android.dx.merge.CollisionPolicy;
 import com.android.dx.merge.DexMerger;
+import org.jetbrains.android.util.AndroidCommonUtils;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -28,8 +29,7 @@ import java.io.OutputStream;
  * Created by jsjeon on 6/16/15.
  */
 public class DexEditor {
-  // dex file of the app under test
-  final static String CDEX = "classes.dex";
+
   // dex file of the logging service
   final static String SDEX = "service.dex";
 
@@ -45,7 +45,7 @@ public class DexEditor {
    */
   protected void mergeServiceDex() throws RewriterException {
     try {
-      Dex dex_org = new Dex(appDir.getFileInput(CDEX));
+      Dex dex_org = new Dex(appDir.getFileInput(AndroidCommonUtils.CLASSES_FILE_NAME));
 
       ClassLoader cl = this.getClass().getClassLoader();
       Dex dex_srv = new Dex(cl.getResourceAsStream(SDEX));
@@ -53,7 +53,7 @@ public class DexEditor {
       DexMerger merger = new DexMerger(dex_org, dex_srv, CollisionPolicy.KEEP_FIRST);
       Dex dex_merged = merger.merge();
 
-      OutputStream os = appDir.getFileOutput(CDEX);
+      OutputStream os = appDir.getFileOutput(AndroidCommonUtils.CLASSES_FILE_NAME);
       dex_merged.writeTo(os);
       os.flush();
       os.close();
