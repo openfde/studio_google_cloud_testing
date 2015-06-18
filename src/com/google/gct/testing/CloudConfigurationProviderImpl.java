@@ -398,7 +398,11 @@ public class CloudConfigurationProviderImpl extends CloudConfigurationProvider {
       synchronized (ghostCloudDevices) {
         ghostCloudDevices.remove(ghostCloudDevice);
       }
-      blankViewer.closeWindow();
+      try { // Use try just in case something goes wrong.
+        blankViewer.closeWindow();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
     }
   }
 
