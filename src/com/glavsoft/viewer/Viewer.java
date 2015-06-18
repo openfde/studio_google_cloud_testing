@@ -239,6 +239,13 @@ public class Viewer extends JApplet implements Runnable, WindowListener {
     }
   }
 
+  public void stopViewer() {
+    if (connectionPresenter != null) {
+      connectionPresenter.cancelConnection();
+      System.out.println("Viewer stopped!");
+    }
+  }
+
   @Override
   public void paint(Graphics g) {
     if ( ! isAppletStopped) {
