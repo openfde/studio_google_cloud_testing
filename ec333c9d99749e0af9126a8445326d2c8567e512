@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dea1b20d_ae3a97f6",
+        "filename": "src/com/google/gct/testing/CloudConfigurationProviderImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1047453
+      },
+      "writtenOn": "2015-06-25T21:44:13Z",
+      "side": 1,
+      "message": "isEmpty()",
+      "range": {
+        "startLine": 148,
+        "startChar": 28,
+        "endLine": 148,
+        "endChar": 32
+      },
+      "revId": "ec333c9d99749e0af9126a8445326d2c8567e512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ed18a8c_a89f3b6b",
+        "filename": "src/com/google/gct/testing/CloudConfigurationProviderImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047453
+      },
+      "writtenOn": "2015-06-25T21:44:13Z",
+      "side": 1,
+      "message": "same here and the others",
+      "range": {
+        "startLine": 156,
+        "startChar": 25,
+        "endLine": 156,
+        "endChar": 35
+      },
+      "revId": "ec333c9d99749e0af9126a8445326d2c8567e512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9eabbaef_8ca407c3",
+        "filename": "src/com/google/gct/testing/dimension/ApiDimension.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1047453
+      },
+      "writtenOn": "2015-06-25T21:44:13Z",
+      "side": 1,
+      "message": "!isEmpty and throughout the CL",
+      "range": {
+        "startLine": 153,
+        "startChar": 40,
+        "endLine": 153,
+        "endChar": 44
+      },
+      "revId": "ec333c9d99749e0af9126a8445326d2c8567e512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
