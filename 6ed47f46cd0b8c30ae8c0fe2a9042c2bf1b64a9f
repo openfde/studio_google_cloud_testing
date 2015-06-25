@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ed18a8c_c8aeef9e",
+        "filename": "src/com/google/gct/testing/TwoPanelTree.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1047453
+      },
+      "writtenOn": "2015-06-25T21:50:51Z",
+      "side": 1,
+      "message": "if this is just to get the count, don\u0027t create a new array and a new predicate just for that, doing \n\nfor(CloudTestingType type : dimension.getSuportedDomain()) {\n if (...) {\n   count++; \n  }\n}\n\nis shorter and faster.",
+      "range": {
+        "startLine": 720,
+        "startChar": 29,
+        "endLine": 720,
+        "endChar": 41
+      },
+      "revId": "6ed47f46cd0b8c30ae8c0fe2a9042c2bf1b64a9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
