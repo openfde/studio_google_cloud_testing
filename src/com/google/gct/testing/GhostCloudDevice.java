@@ -316,6 +316,16 @@ public class GhostCloudDevice implements IDevice {
   }
 
   @Override
+  public int getApiLevel() {
+    try {
+      String buildApi = device.getAndroidDevice().getAndroidVersionId();
+      return buildApi == null ? -1 : Integer.parseInt(buildApi);
+    } catch (Exception e) {
+      return -1;
+    }
+  }
+
+  @Override
   public String getName() {
     return "Cloud device: " + device.getId();
   }
