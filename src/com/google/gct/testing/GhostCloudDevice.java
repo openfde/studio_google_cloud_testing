@@ -21,6 +21,7 @@ import com.android.ddmlib.*;
 import com.android.ddmlib.log.LogReceiver;
 import com.google.api.services.testing.model.AndroidDevice;
 import com.google.api.services.testing.model.Device;
+import sun.plugin.dom.exception.InvalidStateException;
 
 import java.io.IOException;
 import java.util.List;
@@ -313,6 +314,21 @@ public class GhostCloudDevice implements IDevice {
   @Override
   public String getRegion() {
     return null;
+  }
+
+  @Override
+  public int getApiLevel() {
+    String apiString = device.getAndroidDevice().getAndroidVersionId();
+    if (apiString == null) {
+      throw new InvalidStateException("Unexpected error: Device does not have a build API level.");
+    }
+
+    try {
+      return Integer.parseInt(apiString);
+    }
+    catch (NumberFormatException e) {
+      throw new InvalidStateException("Unexpected error: Build API level is not an integer.");
+    }
   }
 
   @Override
