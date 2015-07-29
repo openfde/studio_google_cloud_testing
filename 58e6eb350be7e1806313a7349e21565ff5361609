@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a11e441_dafb253a",
+        "filename": "src/com/google/gct/testing/GhostCloudDevice.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047533
+      },
+      "writtenOn": "2015-07-29T17:30:21Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s use java.lang.IllegalStateException instead.",
+      "revId": "58e6eb350be7e1806313a7349e21565ff5361609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eafb1432_de97a51b",
+        "filename": "src/com/google/gct/testing/GhostCloudDevice.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1047533
+      },
+      "writtenOn": "2015-07-29T17:30:21Z",
+      "side": 1,
+      "message": "Let\u0027s include the apiString in this error message",
+      "revId": "58e6eb350be7e1806313a7349e21565ff5361609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
