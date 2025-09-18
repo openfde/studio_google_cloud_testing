@@ -46,7 +46,6 @@ iml_module(
         "//tools/adt/idea/.idea/libraries:cloudresourcemanager",
         "//tools/adt/idea/analytics",
         "//tools/adt/idea/.idea/libraries:truth[test]",
-        "//tools/vendor/google/firebase",
         "//tools/adt/idea/.idea/libraries:mockito-kotlin[test]",
     ],
 )
