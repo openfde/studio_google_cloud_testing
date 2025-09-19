@@ -30,8 +30,8 @@ import com.google.gct.login2.LoginFeature;
 import com.google.gct.login2.LoginLogoutCompletedCallback;
 import com.google.gct.login2.PreferredUser;
 import com.google.gct.testing.launcher.CloudAuthenticator;
-import com.google.services.firebase.FirebaseLoginFeature;
-import com.google.wireless.android.sdk.stats.GoogleLoginPluginEvent;
+//import com.google.services.firebase.FirebaseLoginFeature;
+//import com.google.wireless.android.sdk.stats.GoogleLoginPluginEvent;
 import com.intellij.icons.AllIcons;
 import com.intellij.openapi.Disposable;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
@@ -82,7 +82,7 @@ public class CloudTestMatrixTargetConfigurable implements DeployTargetConfigurab
       public void actionPerformed(ActionEvent e) {
         myFacet = context.getModule() == null ? null : AndroidFacet.getInstance(context.getModule());
         if (ApplicationManager.getApplication().getService(GoogleLoginService.class).isLoggedIn(
-          LoginFeature.Companion.getEP_NAME().findExtension(FirebaseLoginFeature.class))) {
+          LoginFeature.Companion.getEP_NAME().findExtension(null))) {
           myCloudConfigurationComboBox.setFacet(myFacet);
           myCloudProjectSelector.setFacet(myFacet);
         }
@@ -101,8 +101,9 @@ public class CloudTestMatrixTargetConfigurable implements DeployTargetConfigurab
     connectToCloudPanel.add(createRunTestsInCloudPane(topPanel.getBackground(), 6, 4), prepareEditorPaneGridConstraints(0));
     JButton connectToCloudButton = new JButton(GoogleLoginService.getInstance().isLoggedIn() ? "Authorize Firebase" : "Sign in with Google");
     connectToCloudButton.addActionListener(e -> GoogleLoginService.getInstance().logInAsync(
-      ImmutableSet.of(LoginFeature.Companion.getEP_NAME().findExtension(FirebaseLoginFeature.class)),
-      GoogleLoginPluginEvent.LoginType.FEATURE_LOGIN,
+      ImmutableSet.of(LoginFeature.Companion.getEP_NAME().findExtension(null)),
+      //GoogleLoginPluginEvent.LoginType.FEATURE_LOGIN,
+      null,
       PreferredUser.ActiveUser.INSTANCE, () -> updateVisibility(), topPanel));
     connectToCloudPanel.add(connectToCloudButton, prepareElementGridConstraints(1, 0));
     connectToCloudPanel.add(createSignupForCloudPane(topPanel.getBackground(), 6, 0), prepareEditorPaneGridConstraints(2));

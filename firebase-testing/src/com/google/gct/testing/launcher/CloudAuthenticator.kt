@@ -26,7 +26,7 @@ import com.google.api.services.toolresults.ToolResults
 import com.google.gct.login2.GoogleLoginService
 import com.google.gct.login2.LoginFeature
 import com.google.gct.testing.CloudTestingUtils
-import com.google.services.firebase.FirebaseLoginFeature
+//import com.google.services.firebase.FirebaseLoginFeature
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
 import kotlinx.coroutines.CoroutineScope
@@ -62,7 +62,7 @@ class CloudAuthenticator(scope: CoroutineScope) {
     }
   }
 
-  private val firebaseFeature = LoginFeature.feature<FirebaseLoginFeature>()
+  //private val firebaseFeature = LoginFeature.feature<FirebaseLoginFeature>()
 
   val storage: Storage
     get() {
@@ -70,7 +70,7 @@ class CloudAuthenticator(scope: CoroutineScope) {
         ?: Storage.Builder(
             myHttpTransport,
             GsonFactory.getDefaultInstance(),
-            firebaseFeature.credential(),
+            null,
           )
           .setApplicationName(APPLICATION_NAME)
           .build()
@@ -82,7 +82,8 @@ class CloudAuthenticator(scope: CoroutineScope) {
       Testing.Builder(
           myHttpTransport,
           GsonFactory.getDefaultInstance(),
-          firebaseFeature.credential(),
+          null,
+          //firebaseFeature.credential(),
         )
         .setApplicationName(APPLICATION_NAME)
         .setRootUrl(testBackendUrl)
@@ -91,7 +92,8 @@ class CloudAuthenticator(scope: CoroutineScope) {
       ToolResults.Builder(
           myHttpTransport,
           GsonFactory.getDefaultInstance(),
-          firebaseFeature.credential(),
+          null,
+          //firebaseFeature.credential(),
         )
         .setApplicationName(APPLICATION_NAME)
         .setRootUrl(toolResultsBackendUrl)
@@ -104,7 +106,8 @@ class CloudAuthenticator(scope: CoroutineScope) {
         ?: CloudResourceManager.Builder(
             myHttpTransport,
             GsonFactory.getDefaultInstance(),
-            firebaseFeature.credential(),
+            null,
+            //firebaseFeature.credential(),
           )
           .setApplicationName(APPLICATION_NAME)
           .build()
@@ -121,7 +124,8 @@ class CloudAuthenticator(scope: CoroutineScope) {
       ?: Testing.Builder(
           myHttpTransport,
           GsonFactory.getDefaultInstance(),
-          firebaseFeature.credential(),
+          null,
+          //firebaseFeature.credential(),
         )
         .setApplicationName(APPLICATION_NAME)
         .apply {
@@ -200,30 +204,31 @@ class CloudAuthenticator(scope: CoroutineScope) {
         ?: ToolResults.Builder(
             myHttpTransport,
             GsonFactory.getDefaultInstance(),
-            firebaseFeature.credential(),
+            null,
+            //firebaseFeature.credential(),
           )
           .setApplicationName(APPLICATION_NAME)
           .build()
           .also { myToolresults = it }
 
   fun prepareCredential() {
-    if (!firebaseFeature.isLoggedIn()) {
-      if (!authorize()) {
-        throw RuntimeException(
-          "Failed to authorize to Google Cloud! Please check if you set the correct user account."
-        )
-      }
-    }
+    //if (!firebaseFeature.isLoggedIn()) {
+    //  if (!authorize()) {
+    //    throw RuntimeException(
+    //      "Failed to authorize to Google Cloud! Please check if you set the correct user account."
+    //    )
+    //  }
+    //}
   }
 
   /** Authorizes the installed application to access user's protected data. */
   fun authorize(): Boolean {
-    if (!firebaseFeature.isLoggedIn()) {
-      val complete = CompletableFuture<Nothing>()
-      firebaseFeature.logInAsync { complete.complete(null) }
-      complete.get()
-    }
-    return firebaseFeature.isLoggedIn()
+    //if (!firebaseFeature.isLoggedIn()) {
+    //  val complete = CompletableFuture<Nothing>()
+    //  firebaseFeature.logInAsync { complete.complete(null) }
+    //  complete.get()
+    //}
+    return false;//firebaseFeature.isLoggedIn()
   }
 
   companion object {
@@ -235,6 +240,6 @@ class CloudAuthenticator(scope: CoroutineScope) {
     @JvmStatic
     @Deprecated("Just check the status directly")
     val isUserLoggedIn: Boolean
-      get() = LoginFeature.feature<FirebaseLoginFeature>().isLoggedIn()
+      get() = false;//LoginFeature.feature<FirebaseLoginFeature>().isLoggedIn()
   }
 }
