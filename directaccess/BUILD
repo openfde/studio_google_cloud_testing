@@ -15,7 +15,7 @@ iml_module(
     deps = [
         "//tools/base/sdklib:studio.android.sdktools.sdklib",
         "@intellij//:intellij-sdk",
-        "@intellij//:com.intellij.java",
+        "//prebuilts/studio/intellij-sdk:com.intellij.java",
         "//tools/adt/idea/adt-ui:intellij.android.adt.ui",
         "//tools/adt/idea/android:intellij.android.core",
         "//tools/adt/idea/android-common:intellij.android.common",
@@ -48,7 +48,7 @@ iml_module(
         "//tools/adt/idea/artwork-compose:intellij.android.artwork-compose",
         "//tools/adt/idea/android-plugin:intellij.android.plugin[test]",
         "//tools/adt/idea/.idea/libraries:mockito-kotlin[test]",
-        "@intellij//:intellij.libraries.grpc",
-        "@intellij//:intellij.libraries.grpc.netty.shaded",
+        "//prebuilts/studio/intellij-sdk:intellij.libraries.grpc",
+        "//prebuilts/studio/intellij-sdk:intellij.libraries.grpc.netty.shaded",
     ],
 )

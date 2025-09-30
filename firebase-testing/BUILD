@@ -22,10 +22,10 @@ iml_module(
     # do not sort: must match IML order
     deps = [
         "@intellij//:intellij-sdk",
-        "@intellij//:com.intellij.java",
+        "//prebuilts/studio/intellij-sdk:com.intellij.java",
         "//prebuilts/tools/common/m2:google_api_services_testing",
         "//prebuilts/tools/common/m2:JSch",
-        "@intellij//:org.intellij.groovy",
+        "//prebuilts/studio/intellij-sdk:org.intellij.groovy",
         "//tools/adt/idea/android-common:intellij.android.common",
         "//tools/adt/idea/android:intellij.android.core",
         "//tools/studio/google/cloud/tools/google-login-plugin:google-login-as",

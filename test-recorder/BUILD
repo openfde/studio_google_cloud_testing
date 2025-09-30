@@ -12,7 +12,7 @@ iml_module(
     # do not sort: must match IML order
     deps = [
         "@intellij//:intellij-sdk",
-        "@intellij//:com.intellij.java",
+        "//prebuilts/studio/intellij-sdk:com.intellij.java",
         "//tools/adt/idea/android-common:intellij.android.common",
         "//tools/adt/idea/android:intellij.android.core",
         "//tools/studio/google/cloud/testing/test-recorder/lib:uiautomatorviewer",
@@ -30,7 +30,7 @@ iml_module(
         "//tools/adt/idea/render-resources:intellij.android.render-resources",
         "//tools/base/deploy/deployer:studio.android.sdktools.deployer",
         "//tools/adt/idea/analytics",
-        "@intellij//:org.jetbrains.kotlin",
+        "//prebuilts/studio/intellij-sdk:org.jetbrains.kotlin",
         "//tools/adt/idea/testartifacts:intellij.android.testartifacts",
     ],
 )
@@ -84,7 +84,7 @@ iml_module(
     deps = [
         "//tools/adt/idea/.idea/libraries:junit4[test]",
         "@intellij//:intellij-sdk[test]",
-        "@intellij//:com.intellij.java[test]",
+        "//prebuilts/studio/intellij-sdk:com.intellij.java[test]",
         "//tools/adt/idea/.idea/libraries:truth[test]",
         "//tools/adt/idea/.idea/libraries:mockito[test]",
         "//tools/adt/idea/android-plugin:intellij.android.plugin[test]",
